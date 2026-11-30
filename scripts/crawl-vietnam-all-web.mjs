@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, unlink } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import path from 'node:path';
@@ -200,6 +200,11 @@ export async function runAllVietnamScan({
           });
         } catch (err) {
           console.error(`    [!] Lỗi khi chạy AI trên tile ${tileName}:`, err.message);
+        } finally {
+          // Tự động xóa ảnh gốc của tile ngay sau khi AI nhận diện xong để tránh nặng máy
+          for (const frame of capturedFrames) {
+            if (frame.imagePath) await unlink(frame.imagePath).catch(() => {});
+          }
         }
       }
 
