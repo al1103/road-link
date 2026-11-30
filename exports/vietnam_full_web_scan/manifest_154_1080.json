@@ -1,0 +1,92 @@
+[
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.517859_108.032415_h0.jpg",
+    "lat": 15.5178588,
+    "lng": 108.0324149,
+    "heading": 0,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.5178588,108.0324149,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.517859_108.032415_h90.jpg",
+    "lat": 15.5178588,
+    "lng": 108.0324149,
+    "heading": 90,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.5178588,108.0324149,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.502560_108.043032_h0.jpg",
+    "lat": 15.5025595,
+    "lng": 108.0430324,
+    "heading": 0,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.5025595,108.0430324,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.502560_108.043032_h90.jpg",
+    "lat": 15.5025595,
+    "lng": 108.0430324,
+    "heading": 90,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.5025595,108.0430324,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.488295_108.059943_h0.jpg",
+    "lat": 15.4882952,
+    "lng": 108.0599432,
+    "heading": 0,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.4882952,108.0599432,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.488295_108.059943_h90.jpg",
+    "lat": 15.4882952,
+    "lng": 108.0599432,
+    "heading": 90,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.4882952,108.0599432,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.488242_108.060264_h0.jpg",
+    "lat": 15.4882418,
+    "lng": 108.0602638,
+    "heading": 0,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.4882418,108.0602638,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.488242_108.060264_h90.jpg",
+    "lat": 15.4882418,
+    "lng": 108.0602638,
+    "heading": 90,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.4882418,108.0602638,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.465994_108.072486_h0.jpg",
+    "lat": 15.4659941,
+    "lng": 108.0724857,
+    "heading": 0,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.4659941,108.0724857,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_15.465994_108.072486_h90.jpg",
+    "lat": 15.4659941,
+    "lng": 108.0724857,
+    "heading": 90,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@15.4659941,108.0724857,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  }
+]
