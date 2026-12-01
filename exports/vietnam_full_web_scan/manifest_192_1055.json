@@ -1,0 +1,38 @@
+[
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_19.200560_105.579855_h0.jpg",
+    "lat": 19.2005595,
+    "lng": 105.5798548,
+    "heading": 0,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@19.2005595,105.5798548,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_19.200560_105.579855_h90.jpg",
+    "lat": 19.2005595,
+    "lng": 105.5798548,
+    "heading": 90,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@19.2005595,105.5798548,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_19.219185_105.533782_h0.jpg",
+    "lat": 19.2191852,
+    "lng": 105.5337824,
+    "heading": 0,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@19.2191852,105.5337824,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "imagePath": "exports/vietnam_full_web_scan/sv_19.219185_105.533782_h90.jpg",
+    "lat": 19.2191852,
+    "lng": 105.5337824,
+    "heading": 90,
+    "fov": 75,
+    "panoId": null,
+    "url": "https://www.google.com/maps/@19.2191852,105.5337824,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  }
+]

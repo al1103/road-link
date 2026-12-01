@@ -169827,6 +169827,2556 @@
         "source_image": "sv_16.804442_107.105416_h90.jpg",
         "google_maps_url": "https://www.google.com/maps/@16.8044416,107.1054163,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.60379911746159,
+          17.476575956527604
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.48,
+        "bearing": 17.3,
+        "source_image": "sv_17.476525_106.603782_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.4765245,106.6037823,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.60383544544312,
+          17.476506186386832
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.34,
+        "bearing": 109.9,
+        "source_image": "sv_17.476525_106.603782_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.4765245,106.6037823,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.61975212773093,
+          17.480749590268076
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.4,
+        "bearing": 75.2,
+        "source_image": "sv_17.480736_106.619698_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.4807358,106.6196975,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.62638863423524,
+          17.492644909894835
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.267,
+        "bearing": 9.8,
+        "source_image": "sv_17.492592_106.626379_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.4925918,106.626379,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.62638866144911,
+          17.49264490539768
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.48,
+        "bearing": 9.8,
+        "source_image": "sv_17.492592_106.626379_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.4925918,106.626379,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.62084872596394,
+          17.455838310436384
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.34,
+        "bearing": 84.3,
+        "source_image": "sv_17.455833_106.620792_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.455833,106.6207925,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6321815482883,
+          17.473815735587657
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.48,
+        "bearing": 8.3,
+        "source_image": "sv_17.473762_106.632173_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.4737624,106.6321734,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.63216904828793,
+          17.473807835587657
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.48,
+        "bearing": 8.3,
+        "source_image": "sv_17.473754_106.632161_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.4737545,106.6321609,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.48602804726406,
+          17.609421248464887
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.36,
+        "bearing": 125.8,
+        "source_image": "sv_17.609453_106.485982_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.6094528,106.4859822,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.976784108537,
+          17.929322357132165
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.42,
+        "bearing": 342.3,
+        "source_image": "sv_17.929271_105.976801_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@17.929271,105.9768013,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.62049054338372,
+          18.506720053659144
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.51,
+        "bearing": 332.4,
+        "source_image": "sv_18.506672_105.620517_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@18.5066723,105.6205169,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.6151925890934,
+          18.506494388082537
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 106.2,
+        "source_image": "sv_18.506509_105.615138_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@18.5065094,105.615138,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.61518278903938,
+          18.506324988082543
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 106.2,
+        "source_image": "sv_18.506340_105.615128_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@18.50634,105.6151282,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.77779096785088,
+          18.726638530761015
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.369,
+        "bearing": 103.4,
+        "source_image": "sv_18.726651_105.777736_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@18.726651,105.7777356,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.77779096499626,
+          18.72663851939749
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.61,
+        "bearing": 103.4,
+        "source_image": "sv_18.726651_105.777736_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@18.726651,105.7777356,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73766203110566,
+          18.757885164966133
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.39,
+        "bearing": 334.5,
+        "source_image": "sv_18.757836_105.737686_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@18.7578365,105.7376865,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.72902688426295,
+          18.769631525985684
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.205,
+        "bearing": 99.3,
+        "source_image": "sv_18.769640_105.728971_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@18.7696402,105.7289707,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.69471333334484,
+          19.362690327273146
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.47,
+        "bearing": 323.1,
+        "source_image": "sv_19.362647_105.694748_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.3626472,105.6947476,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.6651632528486,
+          19.46993747302726
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.38,
+        "bearing": 71.3,
+        "source_image": "sv_19.469920_105.665109_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.4699202,105.6651091,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.67881280095217,
+          19.769625118505687
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.61,
+        "bearing": 29.3,
+        "source_image": "sv_19.769578_105.678785_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.7695781,105.6787848,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.67883637361129,
+          19.769601542596114
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.51,
+        "bearing": 64.2,
+        "source_image": "sv_19.769578_105.678785_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.7695781,105.6787848,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.68415417256422,
+          19.771405197172864
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.4,
+        "bearing": 59.9,
+        "source_image": "sv_19.771378_105.684105_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.7713782,105.6841046,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.68835694234829,
+          19.772403136689622
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.36,
+        "bearing": 32.3,
+        "source_image": "sv_19.772358_105.688326_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.7723576,105.6883263,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.78223225641881,
+          19.727442469220062
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.58,
+        "bearing": 67.9,
+        "source_image": "sv_19.727422_105.782179_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.7274222,105.7821792,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7737050731891,
+          19.824125520328742
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.684,
+        "bearing": 332.8,
+        "source_image": "sv_19.824078_105.773731_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8240776,105.7737313,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.77370517415012,
+          19.824125569110695
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 332.9,
+        "source_image": "sv_19.824078_105.773731_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8240776,105.7737313,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.77548219555568,
+          19.817532330169172
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.37,
+        "bearing": 341.9,
+        "source_image": "sv_19.817481_105.775500_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8174811,105.7755,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7755538734065,
+          19.817462760467894
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.41,
+        "bearing": 109.9,
+        "source_image": "sv_19.817481_105.775500_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8174811,105.7755,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7218240224761,
+          19.86409948854328
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.61,
+        "bearing": 14.5,
+        "source_image": "sv_19.864047_105.721810_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8640473,105.7218097,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.77624909400008,
+          19.803588750450185
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.5,
+        "bearing": 324.1,
+        "source_image": "sv_19.803545_105.776283_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8035451,105.7762827,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.80099934957092,
+          19.845524190412107
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.46,
+        "bearing": 120.9,
+        "source_image": "sv_19.845552_105.800950_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8455519,105.8009502,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.80884156667561,
+          19.890156453934093
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.58,
+        "bearing": 14.6,
+        "source_image": "sv_19.890104_105.808827_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8901043,105.8088271,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.80888434623704,
+          19.890106998541338
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.22,
+        "bearing": 87.1,
+        "source_image": "sv_19.890104_105.808827_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8901043,105.8088271,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.81070222325833,
+          19.81177682908623
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.47,
+        "bearing": 102.1,
+        "source_image": "sv_19.811788_105.810646_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8117881,105.8106462,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.81856777461954,
+          19.864668860930745
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.66,
+        "bearing": 336.9,
+        "source_image": "sv_19.864619_105.818590_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8646193,105.8185903,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.81864251270149,
+          19.864641519348076
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.49,
+        "bearing": 65.7,
+        "source_image": "sv_19.864619_105.818590_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8646193,105.8185903,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.81456341607318,
+          19.86792067516032
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.176,
+        "bearing": 326.6,
+        "source_image": "sv_19.867876_105.814595_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8678757,105.814595,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8158190286458,
+          19.86707459749982
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.46,
+        "bearing": 338.6,
+        "source_image": "sv_19.867024_105.815840_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8670244,105.8158399,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.81849849782299,
+          19.864504093169494
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.64,
+        "bearing": 125.8,
+        "source_image": "sv_19.864536_105.818452_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8645356,105.818452,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.81401038108723,
+          19.81384277739973
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 338.6,
+        "source_image": "sv_19.813793_105.814031_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8137926,105.8140313,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.80861419771877,
+          19.810172642709585
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.43,
+        "bearing": 36.7,
+        "source_image": "sv_19.810129_105.808580_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8101294,105.80858,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.80862594526546,
+          19.810161596019803
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 53.3,
+        "source_image": "sv_19.810129_105.808580_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8101294,105.80858,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.80068999673466,
+          19.805478908497317
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 73.4,
+        "source_image": "sv_19.805463_105.800635_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8054635,105.8006351,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.80068408595551,
+          19.80549144560095
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 58.8,
+        "source_image": "sv_19.805463_105.800635_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8054635,105.8006351,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8006940534953,
+          19.856526922321372
+        ]
+      },
+      "properties": {
+        "type": "no_stopping_or_parking",
+        "confidence": 0.215,
+        "bearing": 16.0,
+        "source_image": "sv_19.856475_105.800678_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8564751,105.8006783,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.80601672735119,
+          19.87177413515091
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.59,
+        "bearing": 106.2,
+        "source_image": "sv_19.871789_105.805962_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8717892,105.8059617,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.81390504479934,
+          19.8139613375425
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 338.8,
+        "source_image": "sv_19.813911_105.813926_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8139111,105.8139258,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.81390133158652,
+          19.81395983581929
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.47,
+        "bearing": 334.7,
+        "source_image": "sv_19.813911_105.813926_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8139111,105.8139258,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.82219585481849,
+          19.819694310252927
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.233,
+        "bearing": 109.9,
+        "source_image": "sv_19.819713_105.822142_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.8197127,105.822142,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73939159858817,
+          19.929334924675647
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 103.7,
+        "source_image": "sv_19.929348_105.739336_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9293477,105.7393359,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73939170117623,
+          19.929335326666685
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.51,
+        "bearing": 103.3,
+        "source_image": "sv_19.929348_105.739336_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9293477,105.7393359,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73742399263115,
+          19.922856204323285
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.5,
+        "bearing": 16.4,
+        "source_image": "sv_19.922805_105.737408_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9228045,105.7374078,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73229201739136,
+          19.922183041617206
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 16.6,
+        "source_image": "sv_19.922131_105.732276_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9221314,105.7322756,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73230153308478,
+          19.922179469246537
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.6,
+        "bearing": 26.9,
+        "source_image": "sv_19.922131_105.732276_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9221314,105.7322756,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7322955197879,
+          19.922181940734937
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 20.3,
+        "source_image": "sv_19.922131_105.732276_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9221314,105.7322756,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73228620888368,
+          19.92218436803169
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.48,
+        "bearing": 10.7,
+        "source_image": "sv_19.922131_105.732276_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9221314,105.7322756,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73232136671913,
+          19.922098939343236
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 127.0,
+        "source_image": "sv_19.922131_105.732276_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9221314,105.7322756,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73232617412263,
+          19.922156783457424
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.61,
+        "bearing": 61.9,
+        "source_image": "sv_19.922131_105.732276_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9221314,105.7322756,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73293502726321,
+          19.921648745188254
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 72.0,
+        "source_image": "sv_19.921632_105.732880_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9216321,105.7328805,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73742399263115,
+          19.922856204323285
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.5,
+        "bearing": 16.4,
+        "source_image": "sv_19.922805_105.737408_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9228045,105.7374078,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73585412032406,
+          19.92134957665329
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.171,
+        "bearing": 77.3,
+        "source_image": "sv_19.921338_105.735798_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9213377,105.7357982,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.73524487770274,
+          19.909356696853205
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.52,
+        "bearing": 350.7,
+        "source_image": "sv_19.909304_105.735254_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9093035,105.7352541,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.1431228111644,
+          19.990526745428603
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 330.8,
+        "source_image": "sv_19.990480_106.143151_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9904797,106.1431508,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.14312590723162,
+          19.9905282578275
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 334.3,
+        "source_image": "sv_19.990480_106.143151_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@19.9904797,106.1431508,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.85749219758502,
+          20.084941489396392
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.36,
+        "bearing": 76.1,
+        "source_image": "sv_20.084929_105.857437_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.0849285,105.8574365,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.85749300354813,
+          20.084937931807733
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.43,
+        "bearing": 79.9,
+        "source_image": "sv_20.084929_105.857437_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.0849285,105.8574365,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8576440975647,
+          20.084884389396393
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.36,
+        "bearing": 76.1,
+        "source_image": "sv_20.084871_105.857588_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.0848714,105.8575884,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.85764490352753,
+          20.084880831807737
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.43,
+        "bearing": 79.9,
+        "source_image": "sv_20.084871_105.857588_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.0848714,105.8575884,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8118636660265,
+          20.100264897090575
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.36,
+        "bearing": 73.6,
+        "source_image": "sv_20.100250_105.811809_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.1002497,105.8118086,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.21716405204674,
+          20.06727256902403
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.346,
+        "bearing": 79.1,
+        "source_image": "sv_20.067262_106.217108_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.0672624,106.2171077,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.90856901485353,
+          20.15250969760688
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.37,
+        "bearing": 15.3,
+        "source_image": "sv_20.152458_105.908554_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.1524577,105.9085539,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.85452778013457,
+          20.110304803454504
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.53,
+        "bearing": 124.7,
+        "source_image": "sv_20.110336_105.854481_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.1103355,105.8544806,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.83463150690076,
+          20.141471465024047
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 347.2,
+        "source_image": "sv_20.141419_105.834644_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.1414189,105.8346442,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.87095140890067,
+          20.167409472571848
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.62,
+        "bearing": 53.1,
+        "source_image": "sv_20.167377_105.870906_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.1673771,105.8709055,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.94548634654457,
+          20.173078320020224
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.44,
+        "bearing": 101.1,
+        "source_image": "sv_20.173089_105.945430_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.1730887,105.94543,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.95744890770818,
+          20.18797141357565
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.62,
+        "bearing": 102.3,
+        "source_image": "sv_20.187983_105.957393_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.1879829,105.9573928,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96614525995831,
+          20.189123968249117
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.38,
+        "bearing": 57.4,
+        "source_image": "sv_20.189095_105.966097_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.1890949,105.9660969,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97199990784463,
+          20.256931015028393
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.37,
+        "bearing": 35.8,
+        "source_image": "sv_20.256887_105.971966_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2568873,105.9719663,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97201812271999,
+          20.256864031255443
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 115.6,
+        "source_image": "sv_20.256887_105.971966_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2568873,105.9719663,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97202067497328,
+          20.256869896480868
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 108.8,
+        "source_image": "sv_20.256887_105.971966_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2568873,105.9719663,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97201223529463,
+          20.25685492741622
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.41,
+        "bearing": 126.9,
+        "source_image": "sv_20.256887_105.971966_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2568873,105.9719663,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97184894140948,
+          20.257129924513407
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.71,
+        "bearing": 80.4,
+        "source_image": "sv_20.257121_105.971792_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2571209,105.9717923,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97459258693519,
+          20.251012624103844
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.2,
+        "bearing": 36.1,
+        "source_image": "sv_20.250969_105.974559_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2509691,105.9745587,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97461597215049,
+          20.25097333984091
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.59,
+        "bearing": 85.5,
+        "source_image": "sv_20.250969_105.974559_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2509691,105.9745587,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97428875355864,
+          20.2633784809378
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.41,
+        "bearing": 26.6,
+        "source_image": "sv_20.263330_105.974263_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633303,105.974263,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97429438075258,
+          20.263375449319184
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.47,
+        "bearing": 33.1,
+        "source_image": "sv_20.263330_105.974263_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633303,105.974263,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9742899284056,
+          20.26337791232526
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 27.9,
+        "source_image": "sv_20.263330_105.974263_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633303,105.974263,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97431814020489,
+          20.263345444198983
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.48,
+        "bearing": 73.7,
+        "source_image": "sv_20.263330_105.974263_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633303,105.974263,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97431595676439,
+          20.263351205969876
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.47,
+        "bearing": 67.2,
+        "source_image": "sv_20.263330_105.974263_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633303,105.974263,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97431665754787,
+          20.263311030668635
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.44,
+        "bearing": 110.9,
+        "source_image": "sv_20.263330_105.974263_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633303,105.974263,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97431354539579,
+          20.263355926248057
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.4,
+        "bearing": 61.6,
+        "source_image": "sv_20.263330_105.974263_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633303,105.974263,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97431512535002,
+          20.26330762961869
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.49,
+        "bearing": 114.9,
+        "source_image": "sv_20.263330_105.974263_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633303,105.974263,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9679980702843,
+          20.265437122215555
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.37,
+        "bearing": 340.9,
+        "source_image": "sv_20.265386_105.968017_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2653862,105.9680169,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96807427890349,
+          20.265383417671096
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 93.0,
+        "source_image": "sv_20.265386_105.968017_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2653862,105.9680169,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96807433519828,
+          20.265384767041176
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 91.5,
+        "source_image": "sv_20.265386_105.968017_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2653862,105.9680169,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9679980702843,
+          20.265437122215555
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.37,
+        "bearing": 340.9,
+        "source_image": "sv_20.265386_105.968017_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2653862,105.9680169,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96807427890349,
+          20.265383417671096
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 93.0,
+        "source_image": "sv_20.265386_105.968017_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2653862,105.9680169,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96807433519828,
+          20.265384767041176
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 91.5,
+        "source_image": "sv_20.265386_105.968017_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2653862,105.9680169,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9743492611583,
+          20.26326242724758
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.394,
+        "bearing": 80.5,
+        "source_image": "sv_20.263254_105.974293_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2632535,105.9742926,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97434926320443,
+          20.263262415810956
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.62,
+        "bearing": 80.5,
+        "source_image": "sv_20.263254_105.974293_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2632535,105.9742926,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.974349763471,
+          20.263248079854144
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.59,
+        "bearing": 95.8,
+        "source_image": "sv_20.263254_105.974293_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2632535,105.9742926,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97435004882965,
+          20.26325427164338
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.63,
+        "bearing": 89.2,
+        "source_image": "sv_20.263254_105.974293_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2632535,105.9742926,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.00188794138667,
+          20.22219021598502
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.44,
+        "bearing": 14.4,
+        "source_image": "sv_20.222138_106.001874_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.222138,106.0018737,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97466117347076,
+          20.250512404323267
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.5,
+        "bearing": 343.6,
+        "source_image": "sv_20.250461_105.974677_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2504607,105.9746774,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97465084802813,
+          20.25068573620795
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.37,
+        "bearing": 348.6,
+        "source_image": "sv_20.250633_105.974662_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2506329,105.9746622,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.97464256932408,
+          20.250683554694625
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.44,
+        "bearing": 340.0,
+        "source_image": "sv_20.250633_105.974662_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2506329,105.9746622,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9678965791721,
+          20.26547784447996
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.52,
+        "bearing": 37.0,
+        "source_image": "sv_20.265435_105.967862_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2654348,105.967862,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9678518879607,
+          20.26548785758656
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.59,
+        "bearing": 349.9,
+        "source_image": "sv_20.265435_105.967862_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2654348,105.967862,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96787349701364,
+          20.26548760880643
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.4,
+        "bearing": 11.5,
+        "source_image": "sv_20.265435_105.967862_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2654348,105.967862,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96794766218329,
+          20.265522060928483
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.245,
+        "bearing": 328.7,
+        "source_image": "sv_20.265476_105.967978_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.265476,105.9679775,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96803318333959,
+          20.265462716568727
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.46,
+        "bearing": 104.3,
+        "source_image": "sv_20.265476_105.967978_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.265476,105.9679775,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96803338718095,
+          20.265463492587465
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 103.4,
+        "source_image": "sv_20.265476_105.967978_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.265476,105.9679775,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96184646239433,
+          20.26320609857492
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.216,
+        "bearing": 332.9,
+        "source_image": "sv_20.263158_105.961873_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2631581,105.9618726,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96185321643584,
+          20.263208838913094
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.58,
+        "bearing": 340.3,
+        "source_image": "sv_20.263158_105.961873_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2631581,105.9618726,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96192913705222,
+          20.263167694571333
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.46,
+        "bearing": 79.7,
+        "source_image": "sv_20.263158_105.961873_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2631581,105.9618726,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96192713637492,
+          20.26314114055638
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 108.3,
+        "source_image": "sv_20.263158_105.961873_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2631581,105.9618726,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9678965791721,
+          20.26547784447996
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.52,
+        "bearing": 37.0,
+        "source_image": "sv_20.265435_105.967862_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2654348,105.967862,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9678518879607,
+          20.26548785758656
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.59,
+        "bearing": 349.9,
+        "source_image": "sv_20.265435_105.967862_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2654348,105.967862,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96787349701364,
+          20.26548760880643
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.4,
+        "bearing": 11.5,
+        "source_image": "sv_20.265435_105.967862_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2654348,105.967862,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9922241899787,
+          20.329228052381357
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.41,
+        "bearing": 53.6,
+        "source_image": "sv_20.329196_105.992178_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.3291961,105.9921779,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.02080908886406,
+          20.263369676930136
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.49,
+        "bearing": 14.1,
+        "source_image": "sv_20.263317_106.020795_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633174,106.0207951,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.02080868959183,
+          20.26336976953263
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.73,
+        "bearing": 13.7,
+        "source_image": "sv_20.263317_106.020795_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.2633174,106.0207951,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.92187409626132,
+          20.364069866838037
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.4,
+        "bearing": 62.3,
+        "source_image": "sv_20.364045_105.921823_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.3640448,105.9218232,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.92187935258686,
+          20.36405636717353
+        ]
+      },
+      "properties": {
+        "type": "no_stopping_or_parking",
+        "confidence": 0.73,
+        "bearing": 77.6,
+        "source_image": "sv_20.364045_105.921823_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.3640448,105.9218232,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.92116464842677,
+          20.362347316927572
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.734,
+        "bearing": 343.3,
+        "source_image": "sv_20.362296_105.921181_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.3622957,105.9211812,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.92116465180494,
+          20.362347317879568
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.52,
+        "bearing": 343.3,
+        "source_image": "sv_20.362296_105.921181_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.3622957,105.9211812,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.93806543970078,
+          20.323268176112503
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.47,
+        "bearing": 338.3,
+        "source_image": "sv_20.323218_105.938087_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.3232181,105.9380867,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.93814311794691,
+          20.32320780116453
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.41,
+        "bearing": 101.0,
+        "source_image": "sv_20.323218_105.938087_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.3232181,105.9380867,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.93813529104247,
+          20.32324688920228
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.65,
+        "bearing": 57.7,
+        "source_image": "sv_20.323218_105.938087_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.3232181,105.9380867,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.93554069301767,
+          20.326029418009117
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.56,
+        "bearing": 123.9,
+        "source_image": "sv_20.326059_105.935493_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.3260595,105.935493,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.91719782392377,
+          20.509211896987004
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.63,
+        "bearing": 23.6,
+        "source_image": "sv_20.509162_105.917175_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.5091625,105.9171748,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.91722362189024,
+          20.509191032456894
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 58.0,
+        "source_image": "sv_20.509162_105.917175_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.5091625,105.9171748,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.92004889462832,
+          20.47692923257521
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.49,
+        "bearing": 115.8,
+        "source_image": "sv_20.476953_105.919997_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4769527,105.9199971,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96749669576798,
+          20.444420161061053
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.56,
+        "bearing": 37.0,
+        "source_image": "sv_20.444377_105.967462_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4443771,105.9674621,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.9675172383057,
+          20.4443924556694
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.48,
+        "bearing": 73.4,
+        "source_image": "sv_20.444377_105.967462_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4443771,105.9674621,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.96702936667704,
+          20.44643541128391
+        ]
+      },
+      "properties": {
+        "type": "prohibition_sign",
+        "confidence": 0.55,
+        "bearing": 37.1,
+        "source_image": "sv_20.446392_105.966995_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4463924,105.9669947,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.02560631548744,
+          20.497398149780842
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.51,
+        "bearing": 15.8,
+        "source_image": "sv_20.497346_106.025591_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4973463,106.0255906,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.02580432982622,
+          20.497234146566683
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.47,
+        "bearing": 99.0,
+        "source_image": "sv_20.497243_106.025747_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4972426,106.0257475,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.03143920018954,
+          20.49360101184264
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.4,
+        "bearing": 125.7,
+        "source_image": "sv_20.493633_106.031392_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4936325,106.0313925,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.03144130019044,
+          20.49360391184264
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.4,
+        "bearing": 125.7,
+        "source_image": "sv_20.493635_106.031395_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4936354,106.0313946,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.03718778475832,
+          20.49090789035356
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.573,
+        "bearing": 104.2,
+        "source_image": "sv_20.490921_106.037132_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4909211,106.037132,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.0371877864743,
+          20.490907896713882
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.66,
+        "bearing": 104.2,
+        "source_image": "sv_20.490921_106.037132_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4909211,106.037132,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.04759382431396,
+          20.48576568264929
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.561,
+        "bearing": 350.0,
+        "source_image": "sv_20.485713_106.047604_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4857126,106.0476038,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.0483555377343,
+          20.485394916945218
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.47,
+        "bearing": 13.9,
+        "source_image": "sv_20.485343_106.048342_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4853426,106.0483417,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.05468731396566,
+          20.481286282527417
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.333,
+        "bearing": 343.1,
+        "source_image": "sv_20.481235_106.054704_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4812347,106.054704,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.05468727004012,
+          20.48128627004
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.72,
+        "bearing": 343.1,
+        "source_image": "sv_20.481235_106.054704_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4812347,106.054704,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.05646599226141,
+          20.480343399844113
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.36,
+        "bearing": 103.3,
+        "source_image": "sv_20.480356_106.056410_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4803558,106.05641,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.07624005010621,
+          20.46758572658169
+        ]
+      },
+      "properties": {
+        "type": "stop",
+        "confidence": 0.201,
+        "bearing": 109.1,
+        "source_image": "sv_20.467603_106.076186_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4676034,106.0761857,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.07623999544674,
+          20.467585579728006
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.52,
+        "bearing": 109.3,
+        "source_image": "sv_20.467603_106.076186_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4676034,106.0761857,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.08049130396948,
+          20.461748998627947
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.36,
+        "bearing": 124.3,
+        "source_image": "sv_20.461779_106.080444_h90.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.4617794,106.0804438,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+      }
     }
   ]
 }
