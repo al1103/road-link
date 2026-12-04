@@ -274,7 +274,6 @@ async function scoreProhibitedTurns(route: Route): Promise<number> {
   const turnSteps = route.steps.filter(s =>
     s.maneuver === 'uturn' || s.maneuver.includes('left') || s.maneuver.includes('right')
   );
-  if (!turnSteps.length) return 0;
 
   // Phạt nhẹ bước quay đầu (U-turn) để ưu tiên tuyến đi thẳng/vòng hợp lệ khi có phương án thay thế
   for (const step of turnSteps) {
@@ -284,13 +283,16 @@ async function scoreProhibitedTurns(route: Route): Promise<number> {
   try {
     const manifest = await loadRoadManifest();
     const neededKeys = new Set<string>();
-    for (const step of turnSteps) {
-      const gx = Math.floor(step.at.lat * 10);
-      const gy = Math.floor(step.at.lng * 10);
-      const key = `${gx}_${gy}`;
-      if (manifest.tiles[key]) neededKeys.add(key);
+    const pad = 0.0004;
+    for (const p of route.coordinates) {
+      for (const dLat of [-pad, pad]) {
+        for (const dLng of [-pad, pad]) {
+          const key = `${Math.floor((p.lat + dLat) * 10)}_${Math.floor((p.lng + dLng) * 10)}`;
+          if (manifest.tiles[key]) neededKeys.add(key);
+        }
+      }
     }
-    if (!neededKeys.size) return penalty;
+    if (!neededKeys.size || neededKeys.size > 16) return penalty;
 
     const tiles = await Promise.all([...neededKeys].map(k => loadTile(k, manifest.tiles[k]).catch(() => [])));
     const restrictedNodes: Array<{ lat: number; lon: number; sign: string }> = [];
@@ -299,23 +301,30 @@ async function scoreProhibitedTurns(route: Route): Promise<number> {
         const el = rawEl as { type?: string; lat?: number; lon?: number; tags?: Record<string, string> };
         if (el?.type !== 'node' || typeof el.lat !== 'number' || typeof el.lon !== 'number' || !el.tags) continue;
         const sign = `${el.tags.traffic_sign ?? ''} ${el.tags.restriction ?? ''}`.toUpperCase();
-        if (/P\.?12[34]|P\.?102|NO_ENTRY|NO_LEFT_TURN|NO_RIGHT_TURN|NO_U_TURN|ONLY_STRAIGHT/.test(sign) || el.tags.traffic_sign === 'no_entry') {
+        if (/P\.?12[34]|P\.?102|VN:102|NO_ENTRY|NO_LEFT_TURN|NO_RIGHT_TURN|NO_U_TURN|ONLY_STRAIGHT/.test(sign) || el.tags.traffic_sign === 'no_entry') {
           restrictedNodes.push({ lat: el.lat, lon: el.lon, sign });
         }
       }
     }
 
-    for (const step of turnSteps) {
-      for (const node of restrictedNodes) {
-        if (distance(step.at, { lat: node.lat, lng: node.lon }) > 28) continue;
+    const lengths = cumulative(route.coordinates);
+    for (const node of restrictedNodes) {
+      const nodeCoord = { lat: node.lat, lng: node.lon };
+      if (/P\.?102|VN:102|NO_ENTRY/.test(node.sign)) {
+        if (projectOnRoute(nodeCoord, route.coordinates, lengths).distance <= 12) {
+          penalty += 100000;
+          continue;
+        }
+      }
+      for (const step of turnSteps) {
+        if (distance(step.at, nodeCoord) > 28) continue;
         const isLeft = step.maneuver.includes('left');
         const isRight = step.maneuver.includes('right');
         const isUturn = step.maneuver === 'uturn';
         if (
-          (/P\.?102|NO_ENTRY/.test(node.sign)) ||
-          (isLeft && /P\.?123A?|NO_LEFT_TURN|ONLY_STRAIGHT/.test(node.sign)) ||
-          (isRight && /P\.?123B?|NO_RIGHT_TURN|ONLY_STRAIGHT/.test(node.sign)) ||
-          (isUturn && /P\.?124|NO_U_TURN|ONLY_STRAIGHT/.test(node.sign))
+          (isLeft && (/\b(?:VN:)?P\.?123A\b|\b(?:VN:)?P\.?123(?![AB])\b|NO_LEFT_TURN|ONLY_STRAIGHT/.test(node.sign))) ||
+          (isRight && (/\b(?:VN:)?P\.?123B\b|\b(?:VN:)?P\.?123(?![AB])\b|NO_RIGHT_TURN|ONLY_STRAIGHT/.test(node.sign))) ||
+          (isUturn && (/\b(?:VN:)?P\.?124|NO_U_TURN|ONLY_STRAIGHT/.test(node.sign)))
         ) {
           penalty += 100000;
         }

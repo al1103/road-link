@@ -5,24 +5,23 @@ import { bearing, distance } from '../domain/geometry';
 import { canNavigateFrom, compassHeading, locationIssue, shortestAngleDelta, validLocation, type LocationIssue } from '../domain/location';
 import type { Fix } from '../domain/types';
 
-let orientationPermissionRequested = false;
+let orientationPermissionGranted = false;
 export async function requestOrientationPermission() {
-  if (orientationPermissionRequested) return true;
+  if (orientationPermissionGranted) return true;
   const DOE = typeof window !== 'undefined' ? (window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<'granted' | 'denied'> } | undefined) : undefined;
   if (typeof DOE?.requestPermission === 'function') {
     try {
       const res = await DOE.requestPermission();
-      orientationPermissionRequested = true;
       if (res === 'granted') {
+        orientationPermissionGranted = true;
         return true;
       }
       return false;
     } catch {
-      orientationPermissionRequested = true;
       return false;
     }
   }
-  orientationPermissionRequested = true;
+  orientationPermissionGranted = true;
   return true;
 }
 
@@ -127,7 +126,7 @@ export function useLocation() {
       if (heading === null) return;
       compass.current = { value: heading, timestamp: Date.now() };
       const cur = latest.current;
-      if (!cur || cur.speed > 5.0 || Date.now() - cur.timestamp >= 15000) return;
+      if (!cur || cur.speed > 3.5 || Date.now() - cur.timestamp >= 15000) return;
       // Khi quay ngược hướng hẳn so với course cũ, xóa course cũ và reset anchor để tránh giật khi bắt đầu di chuyển lại.
       if (lastCourse.current && Math.abs(shortestAngleDelta(lastCourse.current.value, heading)) > 95) {
         lastCourse.current = null;

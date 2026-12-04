@@ -211,7 +211,7 @@ export default function App() {
     setSelected(place);setAlternatives([]); setRoute(null); setProgress(null); setMode('preview');
     try {
       const rawRoutes = await fetchRoutes(origin, place, controller.signal, viaStops.map(s=>({lat:s.lat,lng:s.lng})), profile);
-      const routes = await rankRoutesByRestrictions(rawRoutes, userRoadEdits, controller.signal);
+      const routes = await rankRoutesByRestrictions(rawRoutes, userRoadEdits, controller.signal, profile);
       if (controller.signal.aborted) return;
       setAlternatives(routes);setRoute(routes[0]); setMode(start ? 'navigating' : 'preview'); setFollow(true);
     } catch (err) { if (!controller.signal.aborted) setRouteError(friendlyError(err)); }
@@ -232,7 +232,7 @@ export default function App() {
     const controller = new AbortController(); routeAbort.current?.abort(); routeAbort.current = controller;
     lastReroute.current = Date.now(); setRerouting(true); setNavigationError(null);
     void fetchRoutes(location.fix, route.destination, controller.signal, [], transportMode).then(async rawRoutes => {
-      const routes = await rankRoutesByRestrictions(rawRoutes, userRoadEdits, controller.signal);
+      const routes = await rankRoutesByRestrictions(rawRoutes, userRoadEdits, controller.signal, transportMode);
       if (!controller.signal.aborted && routes[0]) { setAlternatives(routes); setRoute(routes[0]); setProgress(null); setNavigationError(null); }
     }).catch(err => { if (!controller.signal.aborted) setNavigationError(`${friendlyError(err)} Tuyến cũ vẫn được giữ.`); }).finally(() => { if (!controller.signal.aborted) setRerouting(false); });
   }, [navigating, progress, route, location.fix, goodGPS,rerouting,transportMode,userRoadEdits]);
@@ -477,6 +477,9 @@ export default function App() {
         back={() => {
           routeAbort.current?.abort();
           setLoading(false);
+          setPendingGPS(null);
+          setSearchTarget('destination');
+          setRouteError(null);
           setRoute(null);
           setAlternatives([]);
           setStops([]);
@@ -484,13 +487,13 @@ export default function App() {
         }}
         swap={swapEndpoints}
         searchOpen={searchOpen}
-        onCloseSearch={() => setSearchOpen(false)}
+        onCloseSearch={() => { setSearchOpen(false); setSearchTarget('destination'); }}
         results={results}
         searching={searching}
         savedPlaces={savedPlaces}
         onSelectPlace={choosePlace}
         onUseMyLocation={useMyOrigin}
-        onPickOnMap={() => setSearchOpen(false)}
+        onPickOnMap={() => { setSearchOpen(false); setSearchTarget('destination'); }}
         onSubmitSearch={submitSearch}
       />
     )}

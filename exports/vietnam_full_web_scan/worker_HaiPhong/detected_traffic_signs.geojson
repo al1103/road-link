@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.68220324831078,
+          20.858470737425403
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.38,
+        "bearing": 33.5,
+        "source_image": "sv_20.858426_106.682171_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.857998,106.6820348,3a,75y,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqhb6YzAE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U_N2uzl7a2EWerxBpJa89fyLSFFYsURSz13oQu3w7GomFLZON9o6MOk3CXYizj5w3ghqesDVvNBPjLHEExE_yEz-RqzQ8ZYCPlBBivpJZX9o1_KIgwuvU3XPH7qwGa5vL_W-ZNGpw%3Dw900-h600-k-no-pi0-ya1-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.68215133119178,
+          20.85847633115228
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.37,
+        "bearing": 339.6,
+        "source_image": "sv_20.858426_106.682171_h0.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.857998,106.6820348,3a,75y,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqhb6YzAE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U_N2uzl7a2EWerxBpJa89fyLSFFYsURSz13oQu3w7GomFLZON9o6MOk3CXYizj5w3ghqesDVvNBPjLHEExE_yEz-RqzQ8ZYCPlBBivpJZX9o1_KIgwuvU3XPH7qwGa5vL_W-ZNGpw%3Dw900-h600-k-no-pi0-ya1-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.68204270855554,
+          20.8579446101406
+        ]
+      },
+      "properties": {
+        "type": "speed_limit_or_prohibition_sign",
+        "confidence": 0.36,
+        "bearing": 172.1,
+        "source_image": "sv_20.857998_106.682035_h180.jpg",
+        "google_maps_url": "https://www.google.com/maps/@20.857998,106.6820348,3a,75y,180h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqhb6YzAE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U_N2uzl7a2EWerxBpJa89fyLSFFYsURSz13oQu3w7GomFLZON9o6MOk3CXYizj5w3ghqesDVvNBPjLHEExE_yEz-RqzQ8ZYCPlBBivpJZX9o1_KIgwuvU3XPH7qwGa5vL_W-ZNGpw%3Dw900-h600-k-no-pi0-ya181-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+      }
+    }
+  ]
+}

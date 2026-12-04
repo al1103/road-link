@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
-def detect_traffic_signs_and_cameras(img_cv, vehicle_boxes=None):
+def detect_traffic_signs_and_cameras(img_cv, vehicle_boxes=None, traffic_light_boxes=None):
     """Phát hiện toàn diện:
     1. Biển báo giao thông (QCVN 41:2019):
        - P.127: Biển giới hạn tốc độ (Viền đỏ, nền trắng, số đen)
@@ -45,16 +45,26 @@ def detect_traffic_signs_and_cameras(img_cv, vehicle_boxes=None):
 
         cx, cy = x + w / 2.0, y + h / 2.0
 
-        # Lọc bỏ vật thể nằm lọt trong thân xe cộ
+        # Lọc bỏ vật thể nằm lọt trong thân xe cộ hoặc giao với hộp đèn tín hiệu giao thông
         inside_vehicle = False
         if vehicle_boxes:
             for vb in vehicle_boxes:
-                # Nếu nằm hoàn toàn trong xe cộ tầm thấp (y > 380)
                 if vb[0] <= cx <= vb[2] and vb[1] <= cy <= vb[3] and cy > 0.45 * h_img:
                     inside_vehicle = True
                     break
         if inside_vehicle:
             continue
+
+        if traffic_light_boxes:
+            in_light = False
+            for tb in traffic_light_boxes:
+                pad_x = max(8.0, 0.25 * (tb[2] - tb[0]))
+                pad_y = max(8.0, 0.25 * (tb[3] - tb[1]))
+                if (tb[0] - pad_x) <= cx <= (tb[2] + pad_x) and (tb[1] - pad_y) <= cy <= (tb[3] + pad_y):
+                    in_light = True
+                    break
+            if in_light:
+                continue
 
         # Lọc vị trí: Phải ở tầm lề đường (cy <= 0.62*H) hoặc treo cao (cy >= 0.08*H)
         if cy > 0.62 * h_img or cy < 0.08 * h_img:
@@ -277,6 +287,7 @@ def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports
         # biển báo giao thông và camera phạt nguội trên cao.
         results = model.predict(source=img_path, conf=0.15, verbose=False)
         vehicle_boxes = []
+        traffic_light_boxes = []
         for res in results:
             for box in res.boxes:
                 cls_id = int(box.cls[0].item())
@@ -288,8 +299,9 @@ def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports
                     vehicle_boxes.append(box.xyxy[0].tolist())
                     continue
 
-                # Loại bỏ hoàn toàn đèn tín hiệu giao thông / đèn đỏ
+                # Loại bỏ hoàn toàn đèn tín hiệu giao thông / đèn đỏ và lưu bbox để chặn lọt qua OpenCV
                 if cls_id == 9 or "light" in label.lower() or "traffic light" in label.lower():
+                    traffic_light_boxes.append(box.xyxy[0].tolist())
                     continue
 
                 # Nhận diện biển báo giao thông hoặc stop sign (Class 11)
@@ -340,7 +352,7 @@ def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports
                 print(f"  [+] Tìm thấy '{final_label}' ({conf:.2f}) -> Tọa độ biển báo: {sign_lat:.6f}, {sign_lng:.6f}")
 
         # 2. Phát hiện biển báo giao thông (P.127, P.130/P.131 cấm dừng đỗ, P.102 cấm đi ngược chiều, STOP)
-        sign_candidates = detect_traffic_signs_and_cameras(img_cv, vehicle_boxes=vehicle_boxes)
+        sign_candidates = detect_traffic_signs_and_cameras(img_cv, vehicle_boxes=vehicle_boxes, traffic_light_boxes=traffic_light_boxes)
         for cand in sign_candidates:
             bbox = cand["bbox"]
             sign_lat, sign_lng, bearing = calculate_sign_gps(

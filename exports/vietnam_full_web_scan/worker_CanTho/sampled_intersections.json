@@ -1,0 +1,35 @@
+[
+  {
+    "nid": 1778906510,
+    "lat": 10.0129701,
+    "lng": 105.7849405,
+    "label": "Đường 2 Tháng 9 x Cầu vượt IC3",
+    "highways": [
+      "trunk"
+    ],
+    "score": 3,
+    "framesCaptured": 4
+  },
+  {
+    "nid": 1778906494,
+    "lat": 10.0193766,
+    "lng": 105.7935604,
+    "label": "Đường 2 Tháng 9 x Cầu Cái Tắc",
+    "highways": [
+      "trunk"
+    ],
+    "score": 3,
+    "framesCaptured": 4
+  },
+  {
+    "nid": 1794094684,
+    "lat": 10.0592644,
+    "lng": 105.7116865,
+    "label": "Nguyễn Văn Linh x Cầu Mương Lộ",
+    "highways": [
+      "trunk"
+    ],
+    "score": 3,
+    "framesCaptured": 4
+  }
+]

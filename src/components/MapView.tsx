@@ -234,7 +234,9 @@ export default function MapView({ route, alternatives, destination, stops, onSel
         new Marker({ element: pin('destination-marker', '<span></span>'), anchor: 'bottom' }).setLngLat([to.lng, to.lat]).addTo(instance)
       ];
       const bounds = new LngLatBounds(); for (const point of route.coordinates) bounds.extend([point.lng, point.lat]);
-      instance.fitBounds(bounds, { padding: padding(instance), maxZoom: 16, pitch: callbacks.current.mode3D ? 55 : 0, bearing: instance.getBearing(), duration: 0 });
+      if (!(live.current.navigating && live.current.follow)) {
+        instance.fitBounds(bounds, { padding: padding(instance), maxZoom: 16, pitch: callbacks.current.mode3D ? 55 : 0, bearing: instance.getBearing(), duration: 0 });
+      }
     }
     updateSource(instance, 'roadlink-routes', data);
   }, [route, alternatives, stops, ready]);
@@ -341,8 +343,12 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     if (!map.current || !ready || !position || recenter <= lastCentered.current) return;
     lastCentered.current = recenter;
     const zoom = Math.min(17, locationZoom(position.accuracy));
-    // While following, the per-frame camera update owns the position, so only the zoom is restored here.
-    if (navigating && follow) { appliedPadding.current = null; map.current.jumpTo({ zoom, padding: livePadding(map.current) }); }
+    // While following, restore zoom, center, and bearing to the active GPS position so recenter never stays on a stale route overview.
+    if (navigating && follow) {
+      appliedPadding.current = null;
+      const targetBearing = course.current !== null && Number.isFinite(course.current) ? course.current : map.current.getBearing();
+      map.current.jumpTo({ center: [position.lng, position.lat], bearing: targetBearing, zoom, padding: livePadding(map.current) });
+    }
     else centerOn(map.current, position, locationZoom(position.accuracy));
   }, [recenter, position, ready, navigating, follow]);
   useEffect(() => {

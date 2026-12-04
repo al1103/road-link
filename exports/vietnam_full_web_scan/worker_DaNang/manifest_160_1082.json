@@ -1,0 +1,90 @@
+[
+  {
+    "intersection": "Đường Nguyễn Văn Thoại × Đường Võ Nguyên Giáp",
+    "imagePath": "exports/vietnam_full_web_scan/worker_DaNang/sv_16.056436_108.247028_h0.jpg",
+    "lat": 16.0564363,
+    "lng": 108.2470275,
+    "heading": 0,
+    "fov": 75,
+    "panoId": null,
+    "bytes": 15858,
+    "url": "https://www.google.com/maps/@16.0564363,108.2470275,3a,75y,0h,90t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192"
+  },
+  {
+    "intersection": "Đường Nguyễn Văn Thoại × Đường Võ Nguyên Giáp",
+    "imagePath": "exports/vietnam_full_web_scan/worker_DaNang/sv_16.056436_108.247028_h90.jpg",
+    "lat": 16.0564363,
+    "lng": 108.2470275,
+    "heading": 90,
+    "fov": 75,
+    "panoId": null,
+    "bytes": 14762,
+    "url": "https://www.google.com/maps/@16.0564363,108.2470275,3a,75y,90h,90t/data=!3m6!1e1!3m4!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%26yaw%3D90!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+  },
+  {
+    "intersection": "Đường Nguyễn Văn Thoại × Đường Võ Nguyên Giáp",
+    "imagePath": "exports/vietnam_full_web_scan/worker_DaNang/sv_16.056436_108.247028_h180.jpg",
+    "lat": 16.0564363,
+    "lng": 108.2470275,
+    "heading": 180,
+    "fov": 75,
+    "panoId": null,
+    "bytes": 14762,
+    "url": "https://www.google.com/maps/@16.0564363,108.2470275,3a,75y,180h,90t/data=!3m6!1e1!3m4!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%26yaw%3D180!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+  },
+  {
+    "intersection": "Đường Nguyễn Văn Thoại × Đường Võ Nguyên Giáp",
+    "imagePath": "exports/vietnam_full_web_scan/worker_DaNang/sv_16.056436_108.247028_h270.jpg",
+    "lat": 16.0564363,
+    "lng": 108.2470275,
+    "heading": 270,
+    "fov": 75,
+    "panoId": null,
+    "bytes": 14762,
+    "url": "https://www.google.com/maps/@16.0564363,108.2470275,3a,75y,270h,90t/data=!3m6!1e1!3m4!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%26yaw%3D270!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+  },
+  {
+    "intersection": "Đường Bạch Đằng × Đường Hùng Vương",
+    "imagePath": "exports/vietnam_full_web_scan/worker_DaNang/sv_16.068616_108.224976_h0.jpg",
+    "lat": 16.0686157,
+    "lng": 108.224976,
+    "heading": 0,
+    "fov": 75,
+    "panoId": null,
+    "bytes": 177963,
+    "url": "https://www.google.com/maps/@16.0685911,108.224996,3a,75y,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqhY37fA!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U_ErxQzIqRoPc2CPpDMHjZtkErA-80SVHTUGW6QPJEIdcX2Hax87NB-ZYkyFZFfdtJ-De-x_FFAxvRQ6kgeo7fyF3aqlDjSCbPiiB1g8kA_xg4FJAvG31qEgTIzoc_ARNSVDd-J%3Dw900-h600-k-no-pi0-ya0-ro0-fo100!7i4096!8i2048?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+  },
+  {
+    "intersection": "Đường Bạch Đằng × Đường Hùng Vương",
+    "imagePath": "exports/vietnam_full_web_scan/worker_DaNang/sv_16.068591_108.224996_h90.jpg",
+    "lat": 16.0685911,
+    "lng": 108.224996,
+    "heading": 90,
+    "fov": 75,
+    "panoId": "CIHM0ogKEICAgIDqhY37fA",
+    "bytes": 166053,
+    "url": "https://www.google.com/maps/@16.0685911,108.224996,3a,75y,90h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqhY37fA!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U_ErxQzIqRoPc2CPpDMHjZtkErA-80SVHTUGW6QPJEIdcX2Hax87NB-ZYkyFZFfdtJ-De-x_FFAxvRQ6kgeo7fyF3aqlDjSCbPiiB1g8kA_xg4FJAvG31qEgTIzoc_ARNSVDd-J%3Dw900-h600-k-no-pi0-ya90-ro0-fo100!7i4096!8i2048?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+  },
+  {
+    "intersection": "Đường Bạch Đằng × Đường Hùng Vương",
+    "imagePath": "exports/vietnam_full_web_scan/worker_DaNang/sv_16.068591_108.224996_h180.jpg",
+    "lat": 16.0685911,
+    "lng": 108.224996,
+    "heading": 180,
+    "fov": 75,
+    "panoId": "CIHM0ogKEICAgIDqhY37fA",
+    "bytes": 170470,
+    "url": "https://www.google.com/maps/@16.0685911,108.224996,3a,75y,180h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqhY37fA!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U_ErxQzIqRoPc2CPpDMHjZtkErA-80SVHTUGW6QPJEIdcX2Hax87NB-ZYkyFZFfdtJ-De-x_FFAxvRQ6kgeo7fyF3aqlDjSCbPiiB1g8kA_xg4FJAvG31qEgTIzoc_ARNSVDd-J%3Dw900-h600-k-no-pi0-ya180-ro0-fo100!7i4096!8i2048?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+  },
+  {
+    "intersection": "Đường Bạch Đằng × Đường Hùng Vương",
+    "imagePath": "exports/vietnam_full_web_scan/worker_DaNang/sv_16.068591_108.224996_h270.jpg",
+    "lat": 16.0685911,
+    "lng": 108.224996,
+    "heading": 270,
+    "fov": 75,
+    "panoId": "CIHM0ogKEICAgIDqhY37fA",
+    "bytes": 157761,
+    "url": "https://www.google.com/maps/@16.0685911,108.224996,3a,75y,270h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqhY37fA!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U_ErxQzIqRoPc2CPpDMHjZtkErA-80SVHTUGW6QPJEIdcX2Hax87NB-ZYkyFZFfdtJ-De-x_FFAxvRQ6kgeo7fyF3aqlDjSCbPiiB1g8kA_xg4FJAvG31qEgTIzoc_ARNSVDd-J%3Dw900-h600-k-no-pi0-ya270-ro0-fo100!7i4096!8i2048?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+  }
+]

@@ -63,7 +63,9 @@ export function routeScanRequests(route:Route):number[] {
   return [...new Set(triggers.sort((a,b)=>a-b).map(along=>{
     const page=Math.floor(Math.max(0,along-300)/4000);
     const edgePage=Math.floor(Math.max(0,route.osmEdges?.findIndex(e=>e.end>=along)??0)/500);
-    return Math.max(page*4000+300,route.osmEdges?.[edgePage*500]?.start??0);
+    const edgeStart=route.osmEdges?.[edgePage*500]?.start;
+    const edgeAnchor=typeof edgeStart==='number'?Math.min(total,edgeStart+.01):0;
+    return Math.max(page*4000+300,edgeAnchor);
   }))];
 }
 
@@ -95,76 +97,110 @@ export async function fetchOfflineRouteData(route:Route,signal:AbortSignal,onPro
   return snapshot;
 }
 
-function isTurnManeuver(m: string): boolean {
-  return m === 'left' || m === 'right' || m === 'slight-left' || m === 'slight-right' || m === 'uturn';
-}
+type TurnRestrictionKind = 'no_left' | 'no_right' | 'no_uturn' | 'no_turn_any' | 'entry';
 
-function isTurnRestrictionTag(tags: Record<string, string>): 'turn' | 'entry' | null {
+function classifyRestrictionTags(tags: Record<string, string>, profile: 'car' | 'bike' | 'walk' = 'car'): TurnRestrictionKind[] {
   const ts = (tags.traffic_sign ?? '').toUpperCase();
   const rest = (tags.restriction ?? '').toLowerCase();
-  if (/P\.?12[34]/.test(ts) || /no_left_turn|no_right_turn|no_u_turn|only_straight_on/.test(rest)) return 'turn';
-  if (/P\.?10[23]|VN:102|WRONG WAY/.test(ts) || ts === 'NO_ENTRY') return 'entry';
-  return null;
+  const kinds: TurnRestrictionKind[] = [];
+  if (/\b(?:VN:)?P\.?123A\b|NO_LEFT_TURN/.test(ts) || /no_left_turn/.test(rest)) kinds.push('no_left');
+  if (/\b(?:VN:)?P\.?123B\b|NO_RIGHT_TURN/.test(ts) || /no_right_turn/.test(rest)) kinds.push('no_right');
+  if (/\b(?:VN:)?P\.?123(?![AB])\b/.test(ts)) kinds.push('no_turn_any');
+  if (/\b(?:VN:)?P\.?124/.test(ts) || /no_u_turn/.test(rest)) kinds.push('no_uturn');
+  if (/only_straight_on/.test(rest)) {
+    kinds.push('no_left', 'no_right', 'no_uturn');
+  }
+  if (/\b(?:VN:)?P\.?102\b|\bVN:102\b|WRONG WAY/.test(ts) || ts === 'NO_ENTRY' || (profile === 'car' && /\b(?:VN:)?P\.?103\b/.test(ts))) {
+    kinds.push('entry');
+  }
+  return kinds;
 }
 
 /** Ưu tiên xếp các tuyến đường không đi qua điểm cấm rẽ/cấm quay đầu (P.123/P.124) hoặc cấm đi vào (P.102) lên đầu. */
-export async function rankRoutesByRestrictions(routes: Route[], userEdits: UserRoadEdit[] = [], signal?: AbortSignal): Promise<Route[]> {
+export async function rankRoutesByRestrictions(routes: Route[], userEdits: UserRoadEdit[] = [], signal?: AbortSignal, profile: 'car' | 'bike' | 'walk' = 'car'): Promise<Route[]> {
   if (routes.length <= 1) return routes;
+
+  const noLeft: Coordinate[] = [];
+  const noRight: Coordinate[] = [];
+  const noUturn: Coordinate[] = [];
+  const noTurnAny: Coordinate[] = [];
+  const noEntries: Coordinate[] = [];
+  const suppressedIds = new Set<string>();
+
+  for (const edit of userEdits) {
+    if (edit.kind === 'suppress') {
+      suppressedIds.add(edit.featureId);
+      continue;
+    }
+    if (edit.kind !== 'addition') continue;
+    if (edit.featureKind === 'no-entry') noEntries.push({ lat: edit.lat, lng: edit.lng });
+    else if (edit.featureKind === 'prohibition') noTurnAny.push({ lat: edit.lat, lng: edit.lng });
+  }
+
   try {
     const manifest = await loadRoadManifest();
-    if (signal?.aborted) return routes;
-
-    const tileKeys = new Set<string>();
-    for (const r of routes) {
-      for (const p of r.coordinates) {
-        const key = `${Math.floor(p.lat * 10)}_${Math.floor(p.lng * 10)}`;
-        if (manifest.tiles[key]) tileKeys.add(key);
-      }
-    }
-    if (tileKeys.size > 16) return routes;
-
-    const chunks = await Promise.all([...tileKeys].map(k => loadTile(k, manifest.tiles[k]).catch(() => [])));
-    if (signal?.aborted) return routes;
-
-    const turnRestrictions: Coordinate[] = [];
-    const noEntries: Coordinate[] = [];
-
-    for (const chunk of chunks) {
-      for (const item of chunk) {
-        const el = item as { type?: string; lat?: number; lon?: number; tags?: Record<string, string> };
-        if (el?.type !== 'node' || typeof el.lat !== 'number' || typeof el.lon !== 'number' || !el.tags) continue;
-        const kind = isTurnRestrictionTag(el.tags);
-        if (kind === 'turn') turnRestrictions.push({ lat: el.lat, lng: el.lon });
-        else if (kind === 'entry') noEntries.push({ lat: el.lat, lng: el.lon });
-      }
-    }
-
-    for (const edit of userEdits) {
-      if (edit.kind !== 'addition') continue;
-      if (edit.featureKind === 'no-entry') noEntries.push({ lat: edit.lat, lng: edit.lng });
-      else if (edit.featureKind === 'prohibition') turnRestrictions.push({ lat: edit.lat, lng: edit.lng });
-    }
-
-    if (!turnRestrictions.length && !noEntries.length) return routes;
-
-    const scored = routes.map((r, idx) => {
-      let penalties = 0;
-      for (const step of r.steps) {
-        if (!isTurnManeuver(step.maneuver)) continue;
-        if (turnRestrictions.some(p => distance(step.at, p) <= 28)) penalties += 10;
-      }
-      if (noEntries.length) {
-        const lengths = cumulative(r.coordinates);
-        for (const ne of noEntries) {
-          if (projectOnRoute(ne, r.coordinates, lengths).distance <= 12) penalties += 10;
+    if (!signal?.aborted) {
+      const tileKeys = new Set<string>();
+      const pad = 0.0004;
+      for (const r of routes) {
+        for (const p of r.coordinates) {
+          for (const dLat of [-pad, pad]) {
+            for (const dLng of [-pad, pad]) {
+              const key = `${Math.floor((p.lat + dLat) * 10)}_${Math.floor((p.lng + dLng) * 10)}`;
+              if (manifest.tiles[key]) tileKeys.add(key);
+            }
+          }
         }
       }
-      return { route: r, penalties, idx };
-    });
 
-    scored.sort((a, b) => a.penalties - b.penalties || a.idx - b.idx);
-    return scored.map(s => s.route);
+      if (tileKeys.size > 0 && tileKeys.size <= 16) {
+        const chunks = await Promise.all([...tileKeys].map(k => loadTile(k, manifest.tiles[k]).catch(() => [])));
+        if (!signal?.aborted) {
+          for (const chunk of chunks) {
+            for (const item of chunk) {
+              const el = item as { type?: string; id?: number; lat?: number; lon?: number; tags?: Record<string, string> };
+              if (el?.type !== 'node' || typeof el.lat !== 'number' || typeof el.lon !== 'number' || !el.tags) continue;
+              if (el.id && suppressedIds.has(`node/${el.id}`)) continue;
+              const coordPoint = { lat: el.lat, lng: el.lon };
+              for (const kind of classifyRestrictionTags(el.tags, profile)) {
+                if (kind === 'no_left') noLeft.push(coordPoint);
+                else if (kind === 'no_right') noRight.push(coordPoint);
+                else if (kind === 'no_uturn') noUturn.push(coordPoint);
+                else if (kind === 'no_turn_any') noTurnAny.push(coordPoint);
+                else if (kind === 'entry') noEntries.push(coordPoint);
+              }
+            }
+          }
+        }
+      }
+    }
   } catch {
-    return routes;
+    // Vẫn giữ lại userEdits nếu offline pack chưa tải được
   }
+
+  if (!noLeft.length && !noRight.length && !noUturn.length && !noTurnAny.length && !noEntries.length) return routes;
+
+  const scored = routes.map((r, idx) => {
+    let penalties = 0;
+    for (const step of r.steps) {
+      const m = step.maneuver;
+      if (m === 'uturn') {
+        if (noUturn.some(p => distance(step.at, p) <= 28) || noTurnAny.some(p => distance(step.at, p) <= 28)) penalties += 10;
+      } else if (m === 'left' || m === 'slight-left') {
+        if (noLeft.some(p => distance(step.at, p) <= 28) || noTurnAny.some(p => distance(step.at, p) <= 28)) penalties += 10;
+      } else if (m === 'right' || m === 'slight-right') {
+        if (noRight.some(p => distance(step.at, p) <= 28) || noTurnAny.some(p => distance(step.at, p) <= 28)) penalties += 10;
+      }
+    }
+    if (noEntries.length) {
+      const lengths = cumulative(r.coordinates);
+      for (const ne of noEntries) {
+        if (projectOnRoute(ne, r.coordinates, lengths).distance <= 12) penalties += 10;
+      }
+    }
+    return { route: r, penalties, idx };
+  });
+
+  scored.sort((a, b) => a.penalties - b.penalties || a.idx - b.idx);
+  return scored.map(s => s.route);
 }

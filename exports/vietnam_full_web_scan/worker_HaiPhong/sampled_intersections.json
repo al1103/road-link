@@ -1,0 +1,39 @@
+[
+  {
+    "lat": 20.8584258,
+    "lon": 106.6821714,
+    "ways": [
+      "Phố Đinh Tiên Hoàng",
+      "Phố Phan Chu Trinh"
+    ],
+    "highwayClasses": [
+      "secondary",
+      "residential"
+    ],
+    "framesCaptured": 4
+  },
+  {
+    "lat": 20.8614825,
+    "lon": 106.692273,
+    "ways": [
+      "Vòng xuyến Máy Tơ",
+      "Phố Điện Biên Phủ"
+    ],
+    "highwayClasses": [
+      "secondary"
+    ],
+    "framesCaptured": 4
+  },
+  {
+    "lat": 20.8398975,
+    "lon": 106.6998466,
+    "ways": [
+      "Phố Văn Cao",
+      "Phố Nguyễn Bình"
+    ],
+    "highwayClasses": [
+      "tertiary"
+    ],
+    "framesCaptured": 4
+  }
+]
