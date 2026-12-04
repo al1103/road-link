@@ -1,4 +1,13 @@
 import type {Fix} from './types';
+import { bearing, distance } from './geometry';
+
+/** Retain an accurate anchor until movement exceeds GPS uncertainty, including several small steps. */
+export function travelCourse(previous: Fix | null, next: Fix): { anchor: Fix | null; course: number | null } {
+  if (next.accuracy > 25) return { anchor: null, course: null };
+  if (!previous || previous.accuracy > 25 || next.timestamp - previous.timestamp > 12000) return { anchor: next, course: null };
+  if (next.timestamp <= previous.timestamp || distance(previous, next) < Math.max(4, (previous.accuracy + next.accuracy) / 2)) return { anchor: previous, course: null };
+  return { anchor: next, course: bearing(previous, next) };
+}
 
 export function validLocation(fix:Fix|null):fix is Fix {
   return !!fix&&Number.isFinite(fix.lat)&&Math.abs(fix.lat)<=90&&Number.isFinite(fix.lng)&&Math.abs(fix.lng)<=180&&Number.isFinite(fix.accuracy)&&fix.accuracy>=0&&Number.isFinite(fix.timestamp);

@@ -50,12 +50,13 @@ export function buildRoadQuery(route: Route, along: number): RoadQuery {
 function object(v: unknown): v is Record<string, unknown> { return !!v && typeof v === 'object'; }
 function coord(v: unknown): v is {lat:number;lon:number} { return object(v) && typeof v.lat === 'number' && Number.isFinite(v.lat) && Math.abs(v.lat) <= 90 && typeof v.lon === 'number' && Number.isFinite(v.lon) && Math.abs(v.lon) <= 180; }
 function classify(tags: Tags): {kind: FeatureKind; label: string} | null {
+  // A signal remains a signal even when source tags also mention surveillance or speed.
+  if (tags.highway === 'traffic_signals') return {kind:'signals',label:'Đèn giao thông'};
   if (tags.highway === 'speed_camera') return {kind:'speed-camera',label:'Camera tốc độ'};
   if (tags.man_made === 'surveillance') {
     if(tags['surveillance:type']&&tags['surveillance:type']!=='camera') return null;
     return tags['surveillance:zone'] === 'traffic' ? {kind:'traffic-camera',label:'Camera/điểm giám sát giao thông'} : null;
   }
-  if (tags.highway === 'traffic_signals') return {kind:'signals',label:'Đèn giao thông'};
   if (tags.barrier === 'toll_booth' || tags.highway === 'toll_gantry') return {kind:'prohibition',label:'Trạm thu phí'};
   if (tags.amenity === 'weighbridge' || tags.highway === 'weigh_station') return {kind:'prohibition',label:'Trạm cân tải trọng'};
   if (tags.maxheight) return {kind:'prohibition',label:`Hạn chế chiều cao ${tags.maxheight}`};

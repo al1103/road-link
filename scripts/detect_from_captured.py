@@ -1,23 +1,19 @@
 import os
-import sys
 import json
 import math
 import argparse
 import cv2
 import numpy as np
-from ultralytics import YOLO
 
 def detect_traffic_signs_and_cameras(img_cv, vehicle_boxes=None, traffic_light_boxes=None):
-    """Phát hiện toàn diện:
+    """Phát hiện biển báo, loại trừ đèn tín hiệu và không suy luận camera:
     1. Biển báo giao thông (QCVN 41:2019):
        - P.127: Biển giới hạn tốc độ (Viền đỏ, nền trắng, số đen)
        - P.130 / P.131: Biển cấm dừng và đỗ xe (Viền đỏ, nền xanh dương, vạch chéo đỏ)
        - P.102: Biển cấm đi ngược chiều (Nền tròn đỏ, vạch ngang trắng)
        - P.122: Biển STOP / Dừng lại (Bát giác đỏ)
-    2. Camera phạt nguội bên trên (Overhead enforcement cameras):
-       - Camera/hộp cảm biến giám sát treo trên giá long môn hoặc cần vươn trên cao
     """
-    if img_cv is None:
+    if img_cv is None or img_cv.size == 0 or img_cv.ndim != 3 or img_cv.shape[2] != 3:
         return []
     h_img, w_img = img_cv.shape[:2]
     candidates = []
@@ -60,7 +56,7 @@ def detect_traffic_signs_and_cameras(img_cv, vehicle_boxes=None, traffic_light_b
             for tb in traffic_light_boxes:
                 pad_x = max(8.0, 0.25 * (tb[2] - tb[0]))
                 pad_y = max(8.0, 0.25 * (tb[3] - tb[1]))
-                if (tb[0] - pad_x) <= cx <= (tb[2] + pad_x) and (tb[1] - pad_y) <= cy <= (tb[3] + pad_y):
+                if x < tb[2] + pad_x and x + w > tb[0] - pad_x and y < tb[3] + pad_y and y + h > tb[1] - pad_y:
                     in_light = True
                     break
             if in_light:
@@ -118,120 +114,9 @@ def detect_traffic_signs_and_cameras(img_cv, vehicle_boxes=None, traffic_light_b
 
 
 def detect_overhead_cameras(img_cv, yolo_results, model_names):
-    """Phát hiện Camera phạt nguội bên trên (Overhead Traffic Surveillance / Speed Cameras):
-    - Vị trí: Vùng không gian trên cao phía trên các làn đường (0.08 * H <= cy <= 0.42 * H)
-    - Quy luật thực tế Việt Nam: Camera thường gắn cách cột đèn giao thông khoảng 2-3 mét
-      dọc theo cần vươn thép ngang (tránh bị lóa đèn pha và góc nhìn vạch dừng tốt hơn).
-    - Không có 3 màu đèn tín hiệu giao thông (Xanh/Vàng/Đỏ)
-    """
-    if img_cv is None or yolo_results is None:
-        return []
-    h_img, w_img = img_cv.shape[:2]
-    cameras = []
-    traffic_light_anchors = []
+    """Compatibility entry point: cameras must come from official CSGT/API sources."""
+    return []
 
-    for box in yolo_results.boxes:
-        cls_id = int(box.cls[0].item())
-        conf = float(box.conf[0].item())
-        label = model_names[cls_id]
-        x1, y1, x2, y2 = [int(v) for v in box.xyxy[0].tolist()]
-        cx = (x1 + x2) / 2.0
-        cy = (y1 + y2) / 2.0
-
-        # Chỉ xét đối tượng nằm ở tầm cao phía trên các làn đường (0.08 * H <= cy <= 0.42 * H)
-        if not (0.08 * h_img <= cy <= 0.42 * h_img):
-            continue
-
-        # Nếu là đèn giao thông -> Lưu làm mốc Anchor để dò tìm camera cách 2-3m
-        if cls_id == 9 or "traffic light" in label.lower():
-            traffic_light_anchors.append((conf, [x1, y1, x2, y2]))
-            continue
-
-        # Các nhãn COCO khác có thể là hộp camera: clock (74), tv (62), hoặc camera
-        is_cam_candidate = (cls_id in [62, 74]) or ("camera" in label.lower())
-        if not is_cam_candidate:
-            continue
-
-        patch = img_cv[max(0, y1):min(h_img, y2), max(0, x1):min(w_img, x2)]
-        if patch.size < 50:
-            continue
-
-        patch_hsv = cv2.cvtColor(patch, cv2.COLOR_BGR2HSV)
-        sat = patch_hsv[:, :, 1]
-        val = patch_hsv[:, :, 2]
-        bright_color_pts = np.sum((sat > 140) & (val > 140))
-        color_ratio = bright_color_pts / float(patch.shape[0] * patch.shape[1])
-
-        # Nếu là đèn tín hiệu xanh/vàng/đỏ -> Bỏ qua
-        if color_ratio > 0.25:
-            continue
-
-        cam_conf = min(0.90, round(max(conf, 0.55), 2))
-        cameras.append({
-            "type": "speed_camera",
-            "conf": cam_conf,
-            "bbox": [x1, y1, x2, y2],
-            "description": "Camera phạt nguội bên trên (giá long môn / cần vươn)"
-        })
-
-    # Dò tìm Camera phạt nguội gắn cách cột đèn giao thông 2-3 mét (khoảng 70 - 220 pixel)
-    for tl_conf, [tx1, ty1, tx2, ty2] in traffic_light_anchors:
-        tcx = (tx1 + tx2) / 2.0
-        tcy = (ty1 + ty2) / 2.0
-
-        # Quét dải ngang 2-3m sang bên trái và bên phải dọc theo cánh tay vươn ngang
-        for side, (x_min, x_max) in [("left", (int(tcx - 220), int(tcx - 70))),
-                                    ("right", (int(tcx + 70), int(tcx + 220)))]:
-            x_min = max(0, x_min)
-            x_max = min(w_img, x_max)
-            y_min = max(0, int(tcy - 40))
-            y_max = min(h_img, int(tcy + 45))
-
-            band = img_cv[y_min:y_max, x_min:x_max]
-            if band.shape[0] < 20 or band.shape[1] < 30:
-                continue
-
-            hsv = cv2.cvtColor(band, cv2.COLOR_BGR2HSV)
-            sat = hsv[:, :, 1]
-            val = hsv[:, :, 2]
-
-            # Vỏ hộp camera kim loại: Sat thấp (< 85) và Val vừa/cao (> 60)
-            edges = cv2.Canny(band, 50, 150)
-            edge_pts = np.sum(edges > 0)
-
-            # Kiểm tra xem có phải đèn tín hiệu giao thông phát sáng không
-            bright_pts = np.sum((sat > 140) & (val > 140))
-            if bright_pts / float(band.shape[0] * band.shape[1]) > 0.15:
-                continue  # Bỏ qua nếu là đèn phụ
-
-            if edge_pts > 45:  # Có cấu trúc cơ khí hộp camera trên thanh xà
-                # Tìm bounding box chính xác của hộp thiết bị trong dải quét
-                contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-                best_box = None
-                max_area = 0
-                for c in contours:
-                    ca = cv2.contourArea(c)
-                    if 150 < ca < 6000:
-                        bx, by, bw, bh = cv2.boundingRect(c)
-                        ratio = bw / float(bh)
-                        if 1.0 <= ratio <= 3.8 and ca > max_area:
-                            max_area = ca
-                            best_box = [x_min + bx, y_min + by, x_min + bx + bw, y_min + by + bh]
-
-                final_box = best_box if best_box else [x_min, y_min, x_max, y_max]
-                cameras.append({
-                    "type": "speed_camera",
-                    "conf": 0.72,
-                    "bbox": final_box,
-                    "description": f"Camera phạt nguội bên trên (cách cột đèn giao thông ~2-3m phía {side})"
-                })
-
-    return cameras
-import sys
-import json
-import math
-import argparse
-from ultralytics import YOLO
 
 def calculate_sign_gps(cam_lat, cam_lng, heading, bbox, img_w, fov=75.0, distance_meters=6.0):
     x1, y1, x2, y2 = bbox
@@ -257,6 +142,41 @@ def calculate_sign_gps(cam_lat, cam_lng, heading, bbox, img_w, fov=75.0, distanc
     return math.degrees(sign_lat_rad), math.degrees(sign_lng_rad), bearing
 
 
+def valid_sign_feature(feature):
+    if not isinstance(feature, dict) or not isinstance(feature.get("geometry"), dict) or not isinstance(feature.get("properties"), dict):
+        return False
+    geometry = feature["geometry"]
+    point = geometry.get("coordinates")
+    kind = feature["properties"].get("type", "")
+    if not isinstance(kind, str) or not kind or any(word in kind.lower() for word in ("camera", "surveillance", "light", "signal", "đèn")):
+        return False
+    return (geometry.get("type") == "Point" and isinstance(point, list) and len(point) == 2
+            and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in point)
+            and abs(point[0]) <= 180 and abs(point[1]) <= 90)
+
+
+def merge_sign_features(existing, incoming):
+    merged = [feature for feature in existing if valid_sign_feature(feature)]
+    for feature in incoming:
+        if not valid_sign_feature(feature):
+            continue
+        lng, lat = feature["geometry"]["coordinates"]
+        duplicate = False
+        for accepted in merged:
+            if accepted["properties"]["type"] != feature["properties"]["type"]:
+                continue
+            old_lng, old_lat = accepted["geometry"]["coordinates"]
+            dlat, dlng = math.radians(lat - old_lat), math.radians(lng - old_lng)
+            a = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat)) * math.cos(math.radians(old_lat)) * math.sin(dlng / 2) ** 2
+            meters = 6371000 * 2 * math.atan2(math.sqrt(a), math.sqrt(max(0, 1 - a)))
+            if meters < 15:
+                duplicate = True
+                break
+        if not duplicate:
+            merged.append(feature)
+    return merged
+
+
 def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports/web_streetview"):
     if not os.path.exists(manifest_path):
         print(f"[!] Không tìm thấy manifest: {manifest_path}")
@@ -265,43 +185,65 @@ def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports
     with open(manifest_path, "r", encoding="utf-8") as f:
         frames = json.load(f)
         
+    if not isinstance(frames, list):
+        raise ValueError("Manifest ảnh phải là một danh sách frame.")
+
+    from ultralytics import YOLO
     print(f"[*] Đang tải mô hình YOLO ({model_path})...")
     model = YOLO(model_path)
     
     detected_signs = []
     
     for frame in frames:
-        img_path = frame["imagePath"]
-        if not os.path.exists(img_path):
+        if not isinstance(frame, dict):
             continue
-            
-        cam_lat = frame["lat"]
-        cam_lng = frame["lng"]
-        heading = frame.get("heading", 0)
-        fov = frame.get("fov", 75.0)
-        
+        img_path = frame.get("imagePath")
+        if not isinstance(img_path, str) or not os.path.isfile(img_path):
+            continue
+        cam_lat, cam_lng = frame.get("lat"), frame.get("lng")
+        heading, fov = frame.get("heading", 0), frame.get("fov", 75.0)
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+                   for v in (cam_lat, cam_lng, heading, fov)):
+            continue
+        if abs(cam_lat) > 90 or abs(cam_lng) > 180 or not 0 < fov < 180:
+            continue
         img_cv = cv2.imread(img_path)
-        img_w = img_cv.shape[1] if img_cv is not None else 1280
+        if img_cv is None or img_cv.size == 0:
+            print(f"[!] Bỏ qua ảnh không đọc được: {img_path}")
+            continue
+        img_h, img_w = img_cv.shape[:2]
 
         # 1. Chạy YOLO trước để trích xuất hộp giới hạn của các phương tiện (xe bus, ô tô, xe tải, xe máy)
-        # biển báo giao thông và camera phạt nguội trên cao.
+        # và hộp đèn tín hiệu cần loại trừ khỏi các biển báo.
         results = model.predict(source=img_path, conf=0.15, verbose=False)
         vehicle_boxes = []
         traffic_light_boxes = []
-        for res in results:
-            for box in res.boxes:
+        for res in (() if results is None else results):
+            boxes = getattr(res, "boxes", None)
+            if boxes is None:
+                continue
+            for box in boxes:
                 cls_id = int(box.cls[0].item())
                 conf = float(box.conf[0].item())
-                label = model.names[cls_id]
+                label = model.names.get(cls_id, "") if isinstance(model.names, dict) else model.names[cls_id] if 0 <= cls_id < len(model.names) else ""
+                bbox = box.xyxy[0].tolist()
+                if len(bbox) != 4 or not all(math.isfinite(v) for v in bbox) or not math.isfinite(conf):
+                    continue
+                bbox = [max(0, min(img_w, bbox[0])), max(0, min(img_h, bbox[1])),
+                        max(0, min(img_w, bbox[2])), max(0, min(img_h, bbox[3]))]
+                if bbox[0] >= bbox[2] or bbox[1] >= bbox[3]:
+                    continue
 
                 # Ghi nhận các phương tiện giao thông để lọc bỏ vòng đỏ nằm trên thân xe
                 if label in ["car", "bus", "truck", "motorcycle", "train"]:
-                    vehicle_boxes.append(box.xyxy[0].tolist())
+                    vehicle_boxes.append(bbox)
                     continue
 
                 # Loại bỏ hoàn toàn đèn tín hiệu giao thông / đèn đỏ và lưu bbox để chặn lọt qua OpenCV
-                if cls_id == 9 or "light" in label.lower() or "traffic light" in label.lower():
-                    traffic_light_boxes.append(box.xyxy[0].tolist())
+                if cls_id == 9 or "light" in label.lower() or "traffic_signal" in label.lower():
+                    traffic_light_boxes.append(bbox)
+                    continue
+                if "camera" in label.lower() or "surveillance" in label.lower():
                     continue
 
                 # Nhận diện biển báo giao thông hoặc stop sign (Class 11)
@@ -309,10 +251,8 @@ def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports
                 if not is_sign:
                     continue
 
-                bbox = box.xyxy[0].tolist()
                 bx_center = (bbox[0] + bbox[2]) / 2.0
                 by_center = (bbox[1] + bbox[3]) / 2.0
-                img_h = img_cv.shape[0] if img_cv is not None else 720
 
                 # Lọc vị trí lề đường cho biển YOLO: không nằm sát đất và không nằm giữa tim đường ở tầm thấp
                 if by_center > 0.62 * img_h:
@@ -374,7 +314,6 @@ def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports
 
         # 3. Camera Phạt Nguội: Không lấy từ ảnh Street View (do ảnh cũ chưa cập nhật).
         # Toàn bộ dữ liệu Camera phạt nguội chỉ lấy từ nguồn API chính thức của CSGT / Bộ Công An.
-        # overhead_cameras = detect_overhead_cameras(img_cv, results[0] if results else None, model.names)
 
     os.makedirs(output_dir, exist_ok=True)
     geojson_path = os.path.join(output_dir, "detected_traffic_signs.geojson")
@@ -383,7 +322,10 @@ def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports
         try:
             with open(geojson_path, "r", encoding="utf-8") as f:
                 old_data = json.load(f)
-                existing_features = old_data.get("features", [])
+                existing_features = old_data.get("features", []) if isinstance(old_data, dict) else []
+                if not isinstance(existing_features, list):
+                    existing_features = []
+                existing_features = [feature for feature in existing_features if valid_sign_feature(feature)]
         except Exception:
             existing_features = []
 
@@ -405,18 +347,8 @@ def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports
         for s in detected_signs
     ]
 
-    # Hợp nhất và chống trùng lặp trong phạm vi 15m
-    merged_features = list(existing_features)
-    for nf in new_features:
-        n_lon, n_lat = nf["geometry"]["coordinates"]
-        is_dup = False
-        for ef in existing_features:
-            e_lon, e_lat = ef["geometry"]["coordinates"]
-            if math.hypot(n_lon - e_lon, n_lat - e_lat) * 111320 < 15.0:
-                is_dup = True
-                break
-        if not is_dup:
-            merged_features.append(nf)
+    # Compare against all accepted signs, including this batch. Different sign types may share a pole.
+    merged_features = merge_sign_features(existing_features, new_features)
 
     geojson = {
         "type": "FeatureCollection",

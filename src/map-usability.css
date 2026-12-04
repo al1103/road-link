@@ -237,7 +237,7 @@
   .maps-ui.is-selecting .map-controls,
   .maps-ui.is-navigating .map-controls {
     bottom: calc(var(--panel-height, 200px) + 10px) !important;
-    right: 14px !important;
+    right: max(14px, var(--safe-right)) !important;
   }
 
   /* iOS auto-zoom prevention: inputs must have font-size >= 16px on mobile */
@@ -311,4 +311,129 @@ textarea {
 .road-feature-list {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Keep the map visible around solid, readable controls in bright sunlight. */
+.maps-ui .search-wrap {
+  left: auto;
+  transform: none;
+  width: 100%;
+  margin-top: 0;
+}
+
+.maps-ui .topbar,
+.maps-ui .route-editor-wrap,
+.maps-ui .turn-banner {
+  left: calc(12px + var(--safe-left));
+  right: calc(12px + var(--safe-right));
+}
+
+.maps-ui .bottom-panel {
+  padding: 8px max(18px, var(--safe-right)) calc(14px + var(--safe-bottom)) max(18px, var(--safe-left));
+  max-height: min(56dvh, calc(100dvh - 220px - var(--safe-top)));
+  scrollbar-gutter: stable;
+}
+
+.maps-ui .sheet-handle {
+  position: sticky;
+  top: -8px;
+  z-index: 2;
+  width: 64px;
+  height: 44px;
+  margin: 0 auto 6px;
+  background: #fff;
+}
+
+.maps-ui .sheet-handle::after { background: #687582; }
+.maps-ui .map-control { color: #334155; }
+.maps-ui .compass-control > svg { color: inherit; }
+.maps-ui .map-control.active { color: #1558b0 !important; }
+.maps-ui .map-control:disabled { cursor: default; opacity: .65; }
+.maps-ui .map-control:focus-visible,
+.maps-ui button:focus-visible,
+.maps-ui a:focus-visible { outline: 3px solid #174ea6; outline-offset: 3px; }
+
+.maps-ui .turn-banner {
+  width: auto;
+  background: #11632d;
+  padding: 14px 16px;
+  gap: 12px;
+}
+
+.maps-ui .turn-banner h1 {
+  font-size: clamp(18px, 4.6vw, 23px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.maps-ui .turn-banner span,
+.maps-ui .turn-banner small { color: #fff; }
+.maps-ui .turn-banner small { font-size: 11px; line-height: 1.5; }
+.maps-ui .eta-main { color: #11632d; font-variant-numeric: tabular-nums; }
+.maps-ui .eta-sub { flex-wrap: wrap; }
+.maps-ui .arrival-col { min-width: 0; }
+.maps-ui .speed-cluster { flex-shrink: 0; }
+.maps-ui .speed-cluster .road-limit-badge { position: static; padding: 0; border: 0; background: transparent; box-shadow: none; flex-shrink: 0; }
+.maps-ui .speed-badge strong { font-variant-numeric: tabular-nums; }
+.maps-ui .speed-badge span { font-size: 11px; color: #334155; }
+.maps-ui .navigation-summary { gap: 10px; padding: 4px 0 12px; }
+.maps-ui .navigation-actions { gap: 12px; flex-wrap: wrap; }
+.maps-ui .navigation-actions .text-button { min-height: 44px; font-size: 13px; color: #334155; }
+.maps-ui .phone-status { color: #475569; font-size: 12px; }
+.maps-ui .gps-warning { color: #8a340b; font-weight: 600; }
+.navigation-road-alert { padding: 8px 0; color: #713f12; }
+.navigation-road-alert > div { min-width: 0; }
+.navigation-road-alert small { font-size: 10px; line-height: 1.5; }
+.maps-ui .trip-progress { height: 4px; margin-bottom: 0; }
+.maps-ui .map-attribution { background: #fff; color: #334155; max-width: calc(100% - 24px - var(--safe-left) - var(--safe-right)); flex-wrap: wrap; }
+.maps-ui .map-controls .recenter-control { width: auto; display: flex; gap: 8px; padding: 0 14px; font-size: 12px; font-weight: 600; }
+.maps-ui .navigation-panel { max-height: 42dvh; }
+.maps-ui .navigation-panel .directions-list { max-height: 22dvh; }
+
+@media (max-width: 759px) {
+  .maps-ui .map-controls { flex-direction: row; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 28px - var(--safe-left) - var(--safe-right)); }
+  .maps-ui .maplibregl-ctrl-bottom-left { left: var(--safe-left); }
+  .maps-ui .map-attribution { left: calc(8px + var(--safe-left)); right: auto; }
+}
+
+@media (min-width: 760px) {
+  .maps-ui .topbar,
+  .maps-ui .route-editor-wrap,
+  .maps-ui .turn-banner { width: 400px; right: auto; }
+  .maps-ui .bottom-panel {
+    left: calc(12px + var(--safe-left));
+    right: auto;
+    bottom: calc(12px + var(--safe-bottom));
+    width: 400px;
+    border-radius: 20px;
+    max-height: calc(100dvh - 170px - var(--safe-top) - var(--safe-bottom));
+  }
+  .maps-ui.is-routing .bottom-panel { max-height: 52dvh; }
+  .maps-ui .bottom-panel.collapsed { transform: translateY(0); max-height: calc(58px + var(--safe-bottom)); }
+  .maps-ui .map-controls { right: calc(16px + var(--safe-right)); bottom: calc(48px + var(--safe-bottom)); }
+  .maps-ui .map-attribution { left: auto; right: calc(12px + var(--safe-right)); bottom: calc(6px + var(--safe-bottom)); }
+  .maps-ui .maplibregl-ctrl-bottom-left { left: 430px; bottom: calc(42px + var(--safe-bottom)); }
+}
+
+@media (max-width: 359px) {
+  .maps-ui .bottom-panel { padding-left: max(12px, var(--safe-left)); padding-right: max(12px, var(--safe-right)); }
+  .maps-ui .navigation-summary { gap: 7px; }
+  .maps-ui .eta-main { font-size: 22px; }
+  .maps-ui .eta-sub { font-size: 12px; gap: 3px; }
+  .maps-ui .speed-cluster { gap: 4px; }
+}
+
+@media (max-height: 500px) {
+  .maps-ui .bottom-panel { max-height: 42dvh; }
+  .maps-ui .turn-banner { padding: 10px 14px; }
+  .maps-ui .turn-banner small { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maps-ui .map-controls,
+  .maps-ui .bottom-panel { transition: none; }
 }

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { Geolocation, type Position } from '@capacitor/geolocation';
-import { bearing, distance } from '../domain/geometry';
-import { canNavigateFrom, compassHeading, locationIssue, shortestAngleDelta, validLocation, type LocationIssue } from '../domain/location';
+import { canNavigateFrom, compassHeading, locationIssue, shortestAngleDelta, travelCourse, validLocation, type LocationIssue } from '../domain/location';
 import type { Fix } from '../domain/types';
 
 let orientationPermissionGranted = false;
@@ -63,11 +62,13 @@ export function useLocation() {
       if (last && (next.timestamp < last.timestamp || (now - last.timestamp < 15000 && next.accuracy > Math.max(65, last.accuracy * 2)))) return;
       // Plugin 8.2+ distinguishes travel course from the phone's compass heading.
       let course = typeof c.course === 'number' && Number.isFinite(c.course) && c.course >= 0 && next.speed > .3 ? c.course : null;
-      const previous = anchor.current;
-      if (course === null && previous && next.accuracy <= 25 && previous.accuracy <= 25 && next.timestamp > previous.timestamp && next.timestamp - previous.timestamp < 12000 && distance(previous, next) >= Math.max(4, (previous.accuracy + next.accuracy) / 2)) course = bearing(previous, next);
+      const movement = travelCourse(anchor.current, next);
+      anchor.current = movement.anchor;
+      if (course === null) course = movement.course;
       if (course !== null) lastCourse.current = { value: (course % 360 + 360) % 360, timestamp: next.timestamp };
 
-      const hasRecentCourse = !!lastCourse.current && next.timestamp - lastCourse.current.timestamp < 8000;
+      if (lastCourse.current && now - lastCourse.current.timestamp >= 8000) lastCourse.current = null;
+      const hasRecentCourse = lastCourse.current !== null;
       const hasRecentCompass = !!compass.current && now - compass.current.timestamp < 15000;
 
       // Khi la bàn cho thấy người dùng vừa xoay ngược hẳn (> 95°) lúc đi chậm/vừa quay đầu, bỏ course cũ để không bị giật ngược.
@@ -90,7 +91,6 @@ export function useLocation() {
         next.headingAvailable = false;
       }
 
-      if (!previous || distance(previous, next) >= 4 || next.timestamp - previous.timestamp > 8000) anchor.current = next;
       latest.current = next; setFix(next); setIssue(null); setRequesting(false);
     };
     const failed = (error: unknown) => {

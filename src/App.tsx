@@ -12,6 +12,7 @@ import {PlaceCard,RouteInputs,RoutePlannerCard} from './components/PlaceAndRoute
 import SpeedLimitImage from './components/SpeedLimitImage';
 import {roadSymbol} from './domain/roadSymbols';
 import {canNavigateFrom,canPreviewFrom} from './domain/location';
+import { isPlace, placeList, roadFilterPreferences, stringList } from './domain/preferences';
 import { bearing, cumulative, distance, formatDistance, formatDuration, pointAt } from './domain/geometry';
 import { Navigator } from './domain/navigation';
 import type { Coordinate, Fix, Place, Progress, Route } from './domain/types';
@@ -67,11 +68,10 @@ export default function App() {
   const [shareStatus,setShareStatus]=useState<string|null>(null);
   const [navigationError,setNavigationError]=useState<string|null>(null);
   const [voiceUnavailable,setVoiceUnavailable]=useState(false);
-  const [savedPlaces,setSavedPlaces]=useState<Place[]>(()=>{const value=stored<unknown>('roadlink.savedPlaces',[]);return Array.isArray(value)?value.filter((p):p is Place=>!!p&&typeof p==='object'&&typeof p.id==='string'&&typeof p.name==='string'&&typeof p.detail==='string'&&Number.isFinite(p.lat)&&Math.abs(p.lat)<=90&&Number.isFinite(p.lng)&&Math.abs(p.lng)<=180):[];});
-  function isPlace(p:unknown):p is Place{return !!p&&typeof p==='object'&&typeof (p as Place).id==='string'&&typeof (p as Place).name==='string'&&typeof (p as Place).detail==='string'&&Number.isFinite((p as Place).lat)&&Math.abs((p as Place).lat)<=90&&Number.isFinite((p as Place).lng)&&Math.abs((p as Place).lng)<=180;}
+  const [savedPlaces,setSavedPlaces]=useState<Place[]>(()=>placeList(stored<unknown>('roadlink.savedPlaces',[])));
   const [home,setHome]=useState<Place|null>(()=>{const v=stored<unknown>('roadlink.home',null);return isPlace(v)?v:null;});
   const [work,setWork]=useState<Place|null>(()=>{const v=stored<unknown>('roadlink.work',null);return isPlace(v)?v:null;});
-  const [recentPlaces,setRecentPlaces]=useState<Place[]>(()=>{const value=stored<unknown>('roadlink.recentSearches',[]);return Array.isArray(value)?value.filter((p):p is Place=>!!p&&typeof p==='object'&&typeof p.id==='string'&&typeof p.name==='string'):[];});
+  const [recentPlaces,setRecentPlaces]=useState<Place[]>(()=>placeList(stored<unknown>('roadlink.recentSearches',[])));
   const [routeError, setRouteError] = useState<string | null>(null);
   const [selected, setSelected] = useState<Place | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
@@ -86,13 +86,13 @@ export default function App() {
   const suppressSheetClick = useRef(false);
   const [details, setDetails] = useState(false);
   const [voice, setVoice] = useState(() => stored('roadlink.voice', true) === true);
-  const [favorites, setFavorites] = useState<string[]>(() => { const v = stored<unknown>('roadlink.favorites', []); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; });
+  const [favorites, setFavorites] = useState<string[]>(() => stringList(stored<unknown>('roadlink.favorites', [])));
   const [ble, setBle] = useState<BluetoothState>({ status: 'disconnected' });
-  const [preferredEsp, setPreferredEsp] = useState<string>(() => stored('roadlink.preferredESP32', ''));
+  const [preferredEsp, setPreferredEsp] = useState<string>(() => { const v = stored<unknown>('roadlink.preferredESP32', ''); return typeof v === 'string' ? v : ''; });
   const [termsAccepted, setTermsAccepted] = useState(() => stored<unknown>('roadlink.termsAccepted', false) === true);
   const [showBLE, setShowBLE] = useState(false);
   const [showRoadData,setShowRoadData]=useState(false);
-  const [roadFilters,setRoadFilters]=useState<RoadFilters>(()=>{const v=stored<Partial<RoadFilters>>('roadlink.roadFilters',{});return{speed:v.speed!==false,cameras:v.cameras!==false,signs:v.signs!==false,signals:v.signals!==false};});
+  const [roadFilters,setRoadFilters]=useState<RoadFilters>(()=>roadFilterPreferences(stored<unknown>('roadlink.roadFilters',{})));
   const [userRoadEdits,setUserRoadEdits]=useState<UserRoadEdit[]>(()=>{const v=stored<unknown>('roadlink.userRoadEdits',[]);return Array.isArray(v)?v.filter(isUserRoadEdit):[];});
   const [roadLayerEnabled,setRoadLayerEnabled]=useState(()=>stored<unknown>('roadlink.roadData',true)!==false);
   const [showScale,setShowScale]=useState(()=>stored<unknown>('roadlink.showScale',true)!==false);
@@ -113,9 +113,9 @@ export default function App() {
   useEffect(()=>{ save('roadlink.termsAccepted', termsAccepted); },[termsAccepted]);
   useEffect(()=>{
     const onStorage=(event:StorageEvent)=>{
-      if(event.key==='roadlink.favorites')setFavorites(stored<string[]>('roadlink.favorites',[]).filter(value=>typeof value==='string'));
-      if(event.key==='roadlink.savedPlaces')setSavedPlaces(stored<Place[]>('roadlink.savedPlaces',[]));
-      if(event.key==='roadlink.recentSearches'){const value=stored<unknown>('roadlink.recentSearches',[]);setRecentPlaces(Array.isArray(value)?value.filter((p):p is Place=>!!p&&typeof p==='object'&&typeof p.id==='string'&&typeof p.name==='string'):[]);}
+      if(event.key===null||event.key==='roadlink.favorites')setFavorites(stringList(stored<unknown>('roadlink.favorites',[])));
+      if(event.key===null||event.key==='roadlink.savedPlaces')setSavedPlaces(placeList(stored<unknown>('roadlink.savedPlaces',[])));
+      if(event.key===null||event.key==='roadlink.recentSearches')setRecentPlaces(placeList(stored<unknown>('roadlink.recentSearches',[])));
     };
     window.addEventListener('storage',onStorage);
     return()=>window.removeEventListener('storage',onStorage);
@@ -172,12 +172,12 @@ export default function App() {
     engine.current = new Navigator(route); spoken.current.clear();setRoadAlert(null);
   }, [route]);
   useEffect(() => {
-    if (!route || !navigating || !fix || !engine.current) return;
+    if (!route || !navigating || !fix || !goodGPS || !engine.current) return;
     const next = engine.current.update(fix);
     if (!next) return;
     setProgress(next);
     if (next.arrived) { setMode('arrived'); if (voice) void say('Bạn đã đến điểm đến. Chúc bạn một ngày tốt lành.'); }
-  }, [fix, route, navigating, voice]);
+  }, [fix, route, navigating, voice, goodGPS]);
   useEffect(() => {
     if (!navigating || !route || !progress || !voice || progress.arrived) return;
     const band = progress.nextTurn > 300 ? 'far' : progress.nextTurn > 80 ? 'near' : 'now';
@@ -280,6 +280,11 @@ export default function App() {
       .finally(() => { if (token === nearbyToken.current) setNearbyLoading(false); });
   }, [mode, nearbyCellKey, nearbyRetry]);
 
+  function changeSearchQuery(value: string) {
+    nearbySearch.current=false; categorySearch.current=false;
+    searchAbort.current?.abort(); setSearching(false); setResults([]); setSearchError(null);
+    setNearbyNote(null); setQuery(value); setSearched(false);
+  }
   async function performSearch(text: string, options?: { nearby?: boolean }) {
     if (text.trim().length < 2) return;
     const origin = options?.nearby ? (location.fix ?? route?.coordinates[0] ?? null) : null;
@@ -369,7 +374,7 @@ export default function App() {
   async function sharePlace(){if(!selected)return;const text=`${selected.name}\n${selected.detail}\n${selected.lat}, ${selected.lng}`;try{if(navigator.share)await navigator.share({title:selected.name,text});else{await navigator.clipboard.writeText(text);setShareStatus('Đã sao chép địa điểm.');}}catch(error){if(!(error instanceof DOMException&&error.name==='AbortError'))setShareStatus('Chưa chia sẻ được. Bạn có thể sao chép tọa độ trên thẻ địa điểm.');}}
   function toggleFavorite() { if (!selected) return; const next = favorites.includes(selected.id) ? favorites.filter(x => x !== selected.id) : [...favorites, selected.id]; setFavorites(next); save('roadlink.favorites', next); const places=next.includes(selected.id)?[...savedPlaces.filter(p=>p.id!==selected.id),selected]:savedPlaces.filter(p=>p.id!==selected.id);setSavedPlaces(places);save('roadlink.savedPlaces',places); }
   function exportFavorites(){const blob=new Blob([JSON.stringify(savedPlaces,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='roadlink-favorites.json';link.click();URL.revokeObjectURL(url);}
-  function importFavorites(file:File){const reader=new FileReader();reader.onload=()=>{try{const value:unknown=JSON.parse(String(reader.result));if(!Array.isArray(value))return;const places=value.filter((p):p is Place=>!!p&&typeof p==='object'&&typeof p.id==='string'&&typeof p.name==='string'&&typeof p.detail==='string'&&Number.isFinite(p.lat)&&Math.abs(p.lat)<=90&&Number.isFinite(p.lng)&&Math.abs(p.lng)<=180);setSavedPlaces(places);setFavorites(places.map(p=>p.id));save('roadlink.savedPlaces',places);save('roadlink.favorites',places.map(p=>p.id));}catch{/* ignore invalid file */}};reader.readAsText(file);}
+  function importFavorites(file:File){const reader=new FileReader();reader.onload=()=>{try{const value:unknown=JSON.parse(String(reader.result));if(!Array.isArray(value))return;const places=placeList(value);setSavedPlaces(places);setFavorites(places.map(p=>p.id));save('roadlink.savedPlaces',places);save('roadlink.favorites',places.map(p=>p.id));}catch{/* ignore invalid file */}};reader.readAsText(file);}
   function commitUserRoadEdits(next:UserRoadEdit[]){const pruned=pruneUserRoadEdits(next);setUserRoadEdits(pruned);save('roadlink.userRoadEdits',pruned);}
   function reportRoadFeature(feature:RoadFeature){commitUserRoadEdits([...userRoadEdits,{id:`edit-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,kind:'suppress',targetId:feature.id,label:feature.label,createdAt:Date.now()}]);}
   function undoRoadEdit(editId:string){const target=userRoadEdits.find(e=>e.id===editId);if(target&&target.kind==='addition'&&target.photoKey)void deletePhoto(target.photoKey);commitUserRoadEdits(userRoadEdits.filter(e=>e.id!==editId));}
@@ -391,6 +396,10 @@ export default function App() {
   const baseSeconds = progress?.etaSeconds ?? route?.duration ?? 0;
   const remainingSeconds = baseSeconds;
   const eta = new Date(Date.now() + remainingSeconds * 1000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  function sheetTravel() {
+    const panel = panelElement.current;
+    return panel ? Math.max(0, panel.offsetHeight - 44 - parseFloat(getComputedStyle(panel).paddingBottom)) : 0;
+  }
   return <main ref={appElement} className={`app maps-ui ${searchOpen?'is-searching':''} ${navigating ? 'is-navigating' : ''} ${mode === 'explore' ? 'is-exploring' : ''} ${mode==='preview'?'is-routing':''} ${mode==='place'?'is-selecting':''}`}>
     <MapView route={route} alternatives={alternatives} destination={mode==='place'?selected:null} stops={stops} onSelectRoute={r=>{setRoute(r);setProgress(null);}} onPick={at=>{if(pickingSign){setSignDraft(at);setPickingSign(false);setShowRoadData(true);return;}setSearchOpen(false);if(!navigating)choosePlace({...at,id:`pin:${at.lat},${at.lng}`,name:'Địa điểm đã ghim',detail:`${at.lat.toFixed(5)}, ${at.lng.toFixed(5)}`});}} roadData={mapRoadData} onReportFeature={reportRoadFeature} userSigns={userSigns} onRemoveUserSign={undoRoadEdit} picking={pickingSign} position={fix} focusPosition={mode==='explore'} positionStale={!!fix&&now-fix.timestamp>15000} navigating={navigating} follow={follow} onDrag={() => setFollow(false)} onTileError={() => setTileWarning(true)} recenter={recenter} mode3D={mode3D} northReset={northReset} headingUp={headingUp} focusPoint={focusPoint} showScale={showScale} onBearing={setMapBearing}/>
     <div className="map-shade" />
@@ -410,7 +419,7 @@ export default function App() {
             aria-label="Tìm địa điểm"
             placeholder="Tìm kiếm ở đây"
             value={query}
-            onChange={e => { nearbySearch.current = false; categorySearch.current = false; setQuery(e.target.value); setSearched(false); }}
+            onChange={e => changeSearchQuery(e.target.value)}
             onFocus={() => setSearchOpen(true)}
           />
           {query.length > 0 && (
@@ -466,7 +475,7 @@ export default function App() {
         stops={stops}
         editingTarget={searchTarget}
         query={query}
-        onQueryChange={val => { nearbySearch.current=false; setNearbyNote(null); if(!val){searchAbort.current?.abort();setSearching(false);setResults([]);} setQuery(val); setSearched(false); }}
+        onQueryChange={changeSearchQuery}
         onStartEdit={target => editEndpoint(target)}
         onClearTarget={target => {
           if (target === 'origin') useMyOrigin();
@@ -498,10 +507,16 @@ export default function App() {
       />
     )}
     {navigating && activeStep && <section className="turn-banner" aria-label="Chỉ dẫn tiếp theo"><div className="turn-symbol"><ManeuverIcon type={activeStep.maneuver} size={39} /></div><div><span>{rerouting ? 'Đang tìm đường mới…' : `Sau ${formatDistance(progress?.nextTurn ?? activeStep.offset)}`}</span><h1>{activeStep.instruction}</h1><small>Theo biển báo và tình hình đường thực tế</small></div></section>}
-    <div className="map-controls"><button className={`map-control mode3d-control ${mode3D?'active':''}`} aria-label={mode3D?'Chuyển bản đồ 2D':'Chuyển bản đồ 3D'} aria-pressed={mode3D} title="Nghiêng bản đồ; phóng to để xem nhà 3D" onClick={()=>setMode3D(value=>!value)}>{mode3D?'2D':'3D'}</button><button className={`map-control ${road.enabled?'active':''}`} aria-label="Mở dữ liệu đường" onClick={()=>setShowRoadData(true)}><Layers2 size={24}/></button><button className="map-control compass-control" aria-label={Math.abs(mapBearing)>1?'Đưa hướng Bắc về phía trên':fix?.headingAvailable===true?'Xoay theo hướng đang quay':'Chưa xác định hướng thiết bị'} title={Math.abs(mapBearing)>1?'Đưa hướng Bắc về phía trên':fix?.headingAvailable===true?'Xoay bản đồ theo hướng thiết bị đang quay':'Chưa có hướng thiết bị để xoay bản đồ'} disabled={Math.abs(mapBearing)<=1&&fix?.headingAvailable!==true} onClick={()=>{ if(Math.abs(mapBearing)>1)setNorthReset(value=>value+1); else setHeadingUp(value=>value+1); }}><Compass size={24} style={{transform:`rotate(${-mapBearing}deg)`}}/><small>N</small></button>{navigating && <button className="map-control" aria-label={voice ? 'Tắt giọng nói' : 'Bật giọng nói'} onClick={toggleVoice}>{voice ? <Volume2 size={24} /> : <VolumeX size={24} />}</button>}<button className={`map-control ${follow && fix ? 'active' : ''}`} aria-label="Về vị trí của tôi" onClick={() => { setFollow(true); setRecenter(x => x + 1); void location.start(); }}>{location.requesting ? <LoaderCircle className="spin" size={24} /> : <LocateFixed size={24} />}</button>{!navigating && mode !== 'arrived' && mode !== 'preview' && <button className={`device-button ${ble.status === 'connected' ? 'connected' : ''}`} onClick={() => setShowBLE(true)} aria-label="Mở kết nối Bluetooth"><span>{ble.status === 'connected' ? 'ESP32 đã kết nối' : 'Kết nối thiết bị'}</span>{ble.status === 'connected' ? <BluetoothConnected size={22} /> : <Bluetooth size={22} />}<span className="device-dot" /></button>}</div>
+    <div className="map-controls" role="group" aria-label="Điều khiển bản đồ">
+      <button className={`map-control mode3d-control ${mode3D?'active':''}`} aria-label={mode3D?'Chuyển bản đồ 2D':'Chuyển bản đồ 3D'} aria-pressed={mode3D} title="Nghiêng bản đồ; phóng to để xem nhà 3D" onClick={()=>setMode3D(value=>!value)}>{mode3D?'2D':'3D'}</button>
+      <button className={`map-control ${road.enabled?'active':''}`} aria-label="Mở dữ liệu đường" onClick={()=>setShowRoadData(true)}><Layers2 size={24}/></button>
+      <button className="map-control compass-control" aria-label={Math.abs(mapBearing)>1?'Đưa hướng Bắc về phía trên':fix?.headingAvailable===true?'Xoay theo hướng đang quay':'Chưa xác định hướng thiết bị'} title="Đổi hướng bản đồ" disabled={Math.abs(mapBearing)<=1&&fix?.headingAvailable!==true} onClick={()=>{ setFollow(false); if(Math.abs(mapBearing)>1)setNorthReset(value=>value+1); else setHeadingUp(value=>value+1); }}><Compass size={24} style={{transform:`rotate(${-mapBearing}deg)`}}/><small>N</small></button>
+      <button className={`map-control ${follow && fix ? 'active' : ''} ${navigating&&!follow?'recenter-control':''}`} aria-label="Về vị trí của tôi" onClick={() => { setFollow(true); setRecenter(x => x + 1); void location.start(); }}>{location.requesting ? <LoaderCircle className="spin" size={24} /> : <LocateFixed size={24} />}{navigating&&!follow&&<span>Tiếp tục bám vị trí</span>}</button>
+      {!navigating && mode !== 'arrived' && mode !== 'preview' && <button className={`device-button ${ble.status === 'connected' ? 'connected' : ''}`} onClick={() => setShowBLE(true)} aria-label="Mở kết nối Bluetooth"><span>{ble.status === 'connected' ? 'ESP32 đã kết nối' : 'Kết nối thiết bị'}</span>{ble.status === 'connected' ? <BluetoothConnected size={22} /> : <Bluetooth size={22} />}<span className="device-dot" /></button>}
+    </div>
     <section
       ref={panelElement}
-      className={`bottom-panel ${mode === 'explore' ? 'explore-panel' : ''} ${mode === 'preview' ? 'preview-panel' : ''} ${mode==='place'?'place-panel':''} ${sheetCollapsed?'collapsed':''}`}
+      className={`bottom-panel ${navigating?'navigation-panel':''} ${mode === 'explore' ? 'explore-panel' : ''} ${mode === 'preview' ? 'preview-panel' : ''} ${mode==='place'?'place-panel':''} ${sheetCollapsed?'collapsed':''}`}
       style={sheetDragOffset !== null ? { transform: `translateY(${sheetDragOffset}px)`, transition: 'none' } : undefined}
     >
       <button
@@ -509,8 +524,9 @@ export default function App() {
         className="sheet-handle"
         aria-label={sheetCollapsed?'Mở rộng bảng dưới':'Thu gọn bảng dưới'}
         aria-expanded={!sheetCollapsed}
+        aria-controls="map-panel-content"
         onPointerDown={e => {
-          const base = sheetCollapsed ? Math.max(0, (panelElement.current?.offsetHeight ?? 0) - 58) : 0;
+          const base = sheetCollapsed ? sheetTravel() : 0;
           sheetDrag.current = { startY: e.clientY, base, moved: false };
           sheetDragOffsetRef.current = base;
           suppressSheetClick.current = false;
@@ -522,7 +538,7 @@ export default function App() {
           if (!drag) return;
           const dy = e.clientY - drag.startY;
           if (Math.abs(dy) > 4) drag.moved = true;
-          const max = Math.max(0, (panelElement.current?.offsetHeight ?? 0) - 58);
+          const max = sheetTravel();
           const offset = Math.max(0, Math.min(max, drag.base + dy));
           sheetDragOffsetRef.current = offset;
           setSheetDragOffset(offset);
@@ -534,7 +550,7 @@ export default function App() {
           setSheetDragOffset(null);
           suppressSheetClick.current = true;
           if (!drag.moved) { setSheetCollapsed(value => !value); return; }
-          const max = Math.max(0, (panelElement.current?.offsetHeight ?? 0) - 58);
+          const max = sheetTravel();
           setSheetCollapsed(sheetDragOffsetRef.current > max * 0.45);
         }}
         onPointerCancel={() => {
@@ -546,9 +562,10 @@ export default function App() {
           setSheetCollapsed(value => !value);
         }}
       />
+      <div id="map-panel-content" inert={sheetCollapsed}>
       {location.error && mode !== 'preview' && <p className="inline-feedback" role="alert">{location.error}</p>}
       {tileWarning&&<p className="inline-feedback">Một số ô bản đồ chưa tải được. Kiểm tra kết nối mạng.</p>}
-      {mode3D&&<p className="map-3d-hint">Chế độ 3D · Phóng to để xem nhà khối tại nơi có dữ liệu chiều cao. Có thể dùng hai ngón tay để nghiêng và xoay bản đồ.</p>}
+      {mode3D&&!navigating&&<p className="map-3d-hint">Bản đồ 3D · Dùng hai ngón tay để nghiêng và xoay. Nhà khối hiển thị ở nơi có dữ liệu chiều cao.</p>}
       {mode === 'explore' && <>
         <h2 className="destinations-heading">Khám phá</h2>
         <div className="explore-categories">
@@ -621,8 +638,8 @@ export default function App() {
             </div>
           </div>
           <div className="speed-cluster">
-            <div className={`speed-badge ${limit.kmh && Math.round((fix?.speed ?? 0) * 3.6) > limit.kmh ? 'overspeed-alert' : ''}`}>
-              <strong>{Math.round(Math.max(0, fix?.speed ?? 0) * 3.6)}</strong>
+            <div className={`speed-badge ${goodGPS && limit.kmh && Math.round((fix?.speed ?? 0) * 3.6) > limit.kmh ? 'overspeed-alert' : ''}`} aria-label={goodGPS?'Tốc độ hiện tại':'Chưa có tốc độ GPS mới'}>
+              <strong>{goodGPS?Math.round(Math.max(0, fix?.speed ?? 0) * 3.6):'—'}</strong>
               <span>km/h</span>
             </div>
             {road.enabled && navigating && roadFilters.speed && (
@@ -637,15 +654,15 @@ export default function App() {
         </div>
         <div className="trip-progress"><span style={{ width: `${100 * (1 - (progress?.remaining ?? route.distance) / route.distance)}%` }} /></div>
         <div className="navigation-actions">
-          <button className="text-button" onClick={() => setDetails(!details)}><RouteIcon size={18} /><span>Các chặng</span></button>
-          <button className="text-button" onClick={toggleVoice}>{voice ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{voice ? 'Giọng nói' : 'Đã tắt tiếng'}</span></button>
-          <span className="phone-status"><Signal size={14} /><span>{ble.status === 'connected' ? 'BLE đã kết nối' : 'GPS'}</span></span>
+          <button className="text-button" aria-expanded={details} onClick={() => setDetails(!details)}><RouteIcon size={18} /><span>Các chặng</span></button>
+          <button className="text-button" aria-label={voice?'Tắt giọng nói':'Bật giọng nói'} aria-pressed={voice} onClick={toggleVoice}>{voice ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{voice ? 'Giọng nói' : 'Đã tắt tiếng'}</span></button>
+          <span className={`phone-status ${!goodGPS?'gps-warning':''}`} role="status"><Signal size={14} /><span>{staleGPS?'GPS cũ':!goodGPS?'GPS yếu':ble.status === 'connected' ? 'BLE đã kết nối' : 'GPS'}</span></span>
         </div>
       </>}
       {mode === 'arrived' && <div className="arrived-panel"><span className="arrived-icon"><Flag size={32} /></span><span className="eyebrow">HÀNH TRÌNH HOÀN TẤT</span><h1>Bạn đã đến nơi<span className="accent">.</span></h1><p>{route?.destination.name}</p><button className="button primary full" onClick={stop}><Check size={20} />Về bản đồ</button></div>}
-      {details && route && <ol className="directions-list" aria-label="Danh sách chỉ dẫn">{route.steps.map(step => <li key={step.index} className={activeStep?.index === step.index && navigating ? 'current-step' : ''}><button type="button" className="directions-step" onClick={()=>setFocusPoint(step.at)}><ManeuverIcon type={step.maneuver} size={22} /><div><strong>{step.instruction}</strong><span>{step.maneuver === 'arrive' ? 'Điểm đến' : formatDistance(step.distance)}</span></div></button></li>)}</ol>}
+      {details && route && <ol className="directions-list" aria-label="Danh sách chỉ dẫn">{route.steps.map(step => <li key={step.index} className={activeStep?.index === step.index && navigating ? 'current-step' : ''}><button type="button" className="directions-step" onClick={()=>{setFollow(false);setFocusPoint(step.at);}}><ManeuverIcon type={step.maneuver} size={22} /><div><strong>{step.instruction}</strong><span>{step.maneuver === 'arrive' ? 'Điểm đến' : formatDistance(step.distance)}</span></div></button></li>)}</ol>}
+      </div>
     </section>
-    <footer className="map-attribution"><a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a><span>·</span><a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a><span>·</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OSM contributors</a><span>· OSRM</span></footer>
     {showBLE && <BluetoothPanel state={ble} preferred={preferredEsp} close={() => setShowBLE(false)} connect={() => void link.connect()} disconnect={() => void link.disconnect()} />}
 {(showRoadData||pickingSign)&&<RoadDataPanel route={route} data={displayRoadData} loading={road.overviewLoading} error={road.overviewError??road.error} retry={road.retry} close={()=>setShowRoadData(false)} filters={roadFilters} setFilters={setRoadFilters} limit={limit} along={progress?.along??0} navigating={navigating} enabled={roadLayerEnabled} setEnabled={setRoadLayerEnabled} showScale={showScale} setShowScale={setShowScale} warnDistance={warnDistance} setWarnDistance={setWarnDistance} termsAccepted={termsAccepted} setTermsAccepted={setTermsAccepted} resetSettings={()=>{localStorage.clear();window.location.reload();}} userEdits={userRoadEdits} onReportFeature={reportRoadFeature} onUndoEdit={undoRoadEdit} onAddSign={addUserRoadSign} onAddSigns={addUserRoadSigns} canAddAtCurrentLocation={!!fix} draftPoint={signDraft} picking={pickingSign} onPickPoint={()=>{setPickingSign(true);setShowRoadData(false);}} onClearDraft={()=>setSignDraft(null)}/>}
   </main>;

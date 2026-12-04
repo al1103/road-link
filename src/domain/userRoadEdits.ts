@@ -13,9 +13,14 @@ const MAX_USER_ROAD_EDITS = 300;
 export function isUserRoadEdit(value: unknown): value is UserRoadEdit {
   if (!value || typeof value !== 'object') return false;
   const v = value as Record<string, unknown>;
-  if (typeof v.id !== 'string' || typeof v.createdAt !== 'number') return false;
+  if (typeof v.id !== 'string' || typeof v.createdAt !== 'number' || !Number.isFinite(v.createdAt) || v.createdAt < 0) return false;
   if (v.kind === 'suppress') return typeof v.targetId === 'string' && typeof v.label === 'string';
-  if (v.kind === 'addition') return typeof v.lat === 'number' && typeof v.lng === 'number' && typeof v.featureKind === 'string' && typeof v.label === 'string' && (v.photoKey === undefined || typeof v.photoKey === 'string');
+  if (v.kind === 'addition') return typeof v.lat === 'number' && Number.isFinite(v.lat) && Math.abs(v.lat) <= 90
+    && typeof v.lng === 'number' && Number.isFinite(v.lng) && Math.abs(v.lng) <= 180
+    && typeof v.featureKind === 'string' && Object.hasOwn(ADDABLE_FEATURE_LABELS, v.featureKind)
+    && typeof v.label === 'string' && (v.note === undefined || typeof v.note === 'string')
+    && (v.photoKey === undefined || typeof v.photoKey === 'string')
+    && (v.speedKmh === undefined || (typeof v.speedKmh === 'number' && Number.isFinite(v.speedKmh) && v.speedKmh > 0 && v.speedKmh <= 200));
   return false;
 }
 
@@ -76,9 +81,10 @@ export function parseSignImport(text: string): SignImport[] {
   for (const row of rows) {
     if (!row || typeof row !== 'object') continue;
     const value = row as Record<string, unknown>;
+    if (value.lat === null || value.lng === null || String(value.lat ?? '').trim() === '' || String(value.lng ?? '').trim() === '') continue;
     const lat = Number(value.lat), lng = Number(value.lng), kind = String(value.kind ?? value.featureKind ?? '');
     if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) continue;
-    if (!(kind in ADDABLE_FEATURE_LABELS)) continue;
+    if (!Object.hasOwn(ADDABLE_FEATURE_LABELS, kind)) continue;
     const featureKind = kind as AddableFeatureKind;
     const speedRaw = Number(value.speed ?? value.speedKmh);
     const speedKmh = featureKind === 'speed-sign' && Number.isFinite(speedRaw) && speedRaw > 0 && speedRaw <= 200 ? speedRaw : undefined;

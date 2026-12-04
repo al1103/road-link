@@ -10,6 +10,7 @@ playwright-report/
 firmware/.pio/
 firmware/mapdata/
 .DS_Store
+__pycache__/
 ios/App/App/public/
 ios/App/Pods/
 ios/App/build/

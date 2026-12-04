@@ -9,7 +9,7 @@ cd "/Users/tuanpa/Downloads/AI 2028 NEW/road-link"
 
 ### Chạy 1 lệnh tự động toàn bộ luồng (Full Auto):
 ```bash
-codex exec --full-auto "Đọc AGENTS.md trước. Thực hiện full luồng: (1) Cải tiến UI/UX bản đồ dẫn đường (mobile safe-area, độ tương phản ngoài trời, mượt mà chuyển 2D/3D, panel gọn gàng); (2) Rà soát và fix các bug còn lại mức Medium/Low trong src/ và scripts/; (3) Chạy verify-offline-pack.mjs, py_compile, git diff --check và npm test/build (nếu có node_modules); (4) Báo cáo rõ các file đã sửa và kết quả test."
+codex exec --approve-for-me "Đọc AGENTS.md trước. Thực hiện full luồng: (1) Cải tiến UI/UX bản đồ dẫn đường (mobile safe-area, độ tương phản ngoài trời, mượt mà chuyển 2D/3D, panel gọn gàng); (2) Rà soát và fix các bug còn lại mức Medium/Low trong src/ và scripts/; (3) Chạy verify-offline-pack.mjs, py_compile, git diff --check và npm test/build (nếu có node_modules); (4) Báo cáo rõ các file đã sửa và kết quả test."
 ```
 
 ### Hoặc chạy theo từng giai đoạn tương tác (`codex`):

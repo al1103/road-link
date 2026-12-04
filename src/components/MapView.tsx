@@ -9,6 +9,7 @@ import type { UserRoadEdit } from '../domain/userRoadEdits';
 import { getPhoto } from '../services/photoStore';
 import { roadSymbol } from '../domain/roadSymbols';
 import { locationZoom, shortestAngleDelta } from '../domain/location';
+import { advanceCamera } from '../domain/mapCamera';
 
 setWorkerUrl(workerUrl);
 setWorkerCount(1);
@@ -20,7 +21,7 @@ function padding(instance: LibreMap) {
   const view = instance.getContainer().getBoundingClientRect(), sheet = document.querySelector('.bottom-panel')?.getBoundingClientRect();
   const header = document.querySelector('.topbar')?.getBoundingClientRect(), turn = document.querySelector('.turn-banner')?.getBoundingClientRect(), editor = document.querySelector('.route-editor')?.getBoundingClientRect();
   const top = Math.max(30, Math.max(header?.bottom ?? 0, turn?.bottom ?? 0, editor?.bottom ?? 0) - view.top + 20);
-  const mobile = innerWidth < 760;
+  const mobile = !sheet || sheet.width >= view.width * .8;
   const bottom = mobile ? Math.max(35, view.bottom - (sheet?.top ?? view.bottom) + 20) : 50;
   return { top: Math.min(top, view.height * .35), bottom: Math.min(bottom, view.height * .56), left: mobile ? 30 : Math.min((sheet?.right ?? 390) - view.left + 35, view.width * .45), right: mobile ? 30 : 75 };
 }
@@ -60,6 +61,12 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     positionMarker.current?.getElement().style.setProperty('--heading', `${displayHeading.current}deg`);
   };
   const moveTo = (point: Coordinate) => { rendered.current = point; positionMarker.current?.setLngLat([point.lng, point.lat]); };
+  const publishView = (instance: LibreMap) => {
+    lastObserve.current = performance.now();
+    if (element.current) { element.current.dataset.mapPitch = instance.getPitch().toFixed(1); element.current.dataset.mapBearing = instance.getBearing().toFixed(1); }
+    callbacks.current.onBearing(instance.getBearing());
+    rotateArrow();
+  };
   // Layout is measured at most a few times a second, never per fix or per frame; one measurement fills the cache for every camera update inside it.
   const livePadding = (instance: LibreMap): PaddingValue => {
     const at = performance.now(), cached = paddingCache.current;
@@ -95,21 +102,6 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     }
     return new Marker({ element: el }).setLngLat([feature.lng, feature.lat]).setPopup(new Popup({ offset: 18, maxWidth: '280px' }).setDOMContent(content)).addTo(instance);
   };
-  // Constant angular speed toward the target heading; hysteresis near 180 deg prevents left/right flip-flop when reversing.
-  const stepBearing = (target: number, dt: number) => {
-    const current = smoothedBearing.current;
-    if (current === null) { smoothedBearing.current = target; return target; }
-    let delta = shortestAngleDelta(current, target);
-    if (Math.abs(delta) < 0.5) return current;
-    if (Math.abs(delta) > 150) {
-      delta = bearingDir.current * Math.abs(delta);
-    } else if (Math.abs(delta) > 8) {
-      bearingDir.current = delta >= 0 ? 1 : -1;
-    }
-    const maxStep = Math.abs(delta) > 90 ? 240 * dt : 160 * dt;
-    const next = (current + Math.sign(delta) * Math.min(Math.abs(delta), maxStep) + 360) % 360;
-    smoothedBearing.current = next; return next;
-  };
   const tick = (time: number) => {
     raf.current = null;
     const instance = map.current, frame = anim.current;
@@ -122,17 +114,18 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     // Linear between fixes keeps a constant apparent speed; easing here would re-introduce the accelerate/brake sawtooth.
     const point: Coordinate = { lat: frame.from.lat + (frame.to.lat - frame.from.lat) * t, lng: frame.from.lng + (frame.to.lng - frame.from.lng) * t };
     moveTo(point);
-    let rotating = false;
+    let cameraMoving = false;
     if (following) {
       const heading = course.current;
-      const bearing = heading !== null && Number.isFinite(heading) ? stepBearing(heading, dt) : smoothedBearing.current;
-      rotating = heading !== null && Number.isFinite(heading) && bearing !== null && Math.abs(shortestAngleDelta(bearing, heading)) > 0.6;
+      const next = advanceCamera({ bearing: smoothedBearing.current ?? instance.getBearing(), pitch: instance.getPitch(), direction: bearingDir.current }, heading, live.current.mode3D, dt);
+      smoothedBearing.current = next.bearing; bearingDir.current = next.direction;
+      cameraMoving = (heading !== null && Math.abs(shortestAngleDelta(next.bearing, heading)) > .1) || next.pitch !== (live.current.mode3D ? 55 : 0);
       // Cả 2D và 3D đều xoay bản đồ theo hướng di chuyển / điện thoại khi dẫn đường; 2D giữ pitch=0, 3D giữ pitch=55.
-      instance.jumpTo({ center: [point.lng, point.lat], ...(bearing !== null ? { bearing } : {}), ...(pad ? { padding: pad.value } : {}) });
+      instance.jumpTo({ center: [point.lng, point.lat], bearing: next.bearing, pitch: next.pitch, ...(pad ? { padding: pad.value } : {}) });
       rotateArrow();
     }
-    if (t < 1 || pad?.moving || rotating) raf.current = requestAnimationFrame(tick);
-    else { anim.current = null; lastFrame.current = 0; }
+    if (t < 1 || pad?.moving || cameraMoving) raf.current = requestAnimationFrame(tick);
+    else { anim.current = null; lastFrame.current = 0; publishView(instance); }
   };
   const runFollow = () => { if (raf.current === null && anim.current) { lastFrame.current = 0; raf.current = requestAnimationFrame(tick); } };
   // A panel resize changes the padding while the vehicle may be stationary; run one short leg so the camera eases to the new padding.
@@ -154,9 +147,7 @@ export default function MapView({ route, alternatives, destination, stops, onSel
       // A follow pass emits rotate events every frame; publishing each one would re-render the app at display rate.
       const at = performance.now();
       if (at - lastObserve.current >= 100) {
-        lastObserve.current = at;
-        if (element.current) { element.current.dataset.mapPitch = instance.getPitch().toFixed(1); element.current.dataset.mapBearing = instance.getBearing().toFixed(1); }
-        callbacks.current.onBearing(instance.getBearing());
+        publishView(instance);
       }
       rotateArrow();
     };
@@ -178,7 +169,9 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     instance.on('error', () => callbacks.current.onTileError());
     instance.on('dragstart', event => { if (event.originalEvent) callbacks.current.onDrag(); });
     instance.on('rotatestart', event => { if (event.originalEvent) callbacks.current.onDrag(); });
+    instance.on('pitchstart', event => { if (event.originalEvent) callbacks.current.onDrag(); });
     instance.on('rotate', observeView); instance.on('pitch', observeView);
+    instance.on('moveend', () => { if (!live.current.follow || !live.current.navigating) publishView(instance); });
     instance.on('idle', () => {
       if (element.current && instance.getLayer('roadlink-buildings-3d')) element.current.dataset.visibleBuildings = String(instance.queryRenderedFeatures({ layers: ['roadlink-buildings-3d'] }).length);
     });
@@ -200,9 +193,9 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     const instance = map.current; if (!instance || !ready) return;
     instance.setLayoutProperty('roadlink-buildings-3d', 'visibility', mode3D ? 'visible' : 'none');
     // Khi đang dẫn đường, giữ nguyên góc xoay bản đồ theo hướng điện thoại khi chuyển đổi giữa 2D và 3D.
-    if (follow && navigating) instance.jumpTo({ pitch: mode3D ? 55 : 0 });
+    if (live.current.follow && live.current.navigating && rendered.current) wakeFollow();
     else instance.easeTo({ pitch: mode3D ? 55 : 0, duration: 500 });
-  }, [mode3D, ready, follow, navigating]);
+  }, [mode3D, ready]);
   useEffect(() => { if (map.current && northReset) map.current.easeTo({ bearing: 0, duration: 350 }); }, [northReset]);
   useEffect(() => {
     if (!map.current || !headingUp) return;
@@ -234,7 +227,7 @@ export default function MapView({ route, alternatives, destination, stops, onSel
         new Marker({ element: pin('destination-marker', '<span></span>'), anchor: 'bottom' }).setLngLat([to.lng, to.lat]).addTo(instance)
       ];
       const bounds = new LngLatBounds(); for (const point of route.coordinates) bounds.extend([point.lng, point.lat]);
-      if (!(live.current.navigating && live.current.follow)) {
+      if (!live.current.navigating) {
         instance.fitBounds(bounds, { padding: padding(instance), maxZoom: 16, pitch: callbacks.current.mode3D ? 55 : 0, bearing: instance.getBearing(), duration: 0 });
       }
     }
@@ -300,7 +293,8 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     if (known) {
       course.current = position.heading;
       el.classList.remove('direction-unknown');
-    } else if (course.current === null) {
+    } else {
+      course.current = null;
       el.classList.add('direction-unknown');
     }
     el.setAttribute('role', 'img'); el.setAttribute('aria-label', course.current !== null ? `Hướng di chuyển ${Math.round(course.current)} độ` : 'Chưa xác định hướng di chuyển'); rotateArrow();
@@ -317,6 +311,7 @@ export default function MapView({ route, alternatives, destination, stops, onSel
         anim.current = null; lastFixAt.current = position.timestamp;
         instance.jumpTo({ center: [position.lng, position.lat], bearing: initialBearing, zoom: Math.min(17, locationZoom(position.accuracy)), padding: pad });
         rotateArrow();
+        wakeFollow();
       } else {
         const moved = !rendered.current || rendered.current.lat !== position.lat || rendered.current.lng !== position.lng;
         // A newer fix retargets the running leg from wherever the marker is drawn right now, so no update is dropped.
@@ -348,6 +343,7 @@ export default function MapView({ route, alternatives, destination, stops, onSel
       appliedPadding.current = null;
       const targetBearing = course.current !== null && Number.isFinite(course.current) ? course.current : map.current.getBearing();
       map.current.jumpTo({ center: [position.lng, position.lat], bearing: targetBearing, zoom, padding: livePadding(map.current) });
+      smoothedBearing.current = targetBearing;
     }
     else centerOn(map.current, position, locationZoom(position.accuracy));
   }, [recenter, position, ready, navigating, follow]);

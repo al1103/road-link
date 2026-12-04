@@ -21,21 +21,22 @@ function distMeters(lat1, lon1, lat2, lon2) {
   return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function mapSignToOsmTags(signType, confidence) {
-  const typeLower = (signType || '').toLowerCase();
-  const confVal = parseFloat(confidence || 0);
+export function mapSignToOsmTags(signType, confidence) {
+  if (typeof signType !== 'string') return null;
+  const typeLower = signType.toLowerCase();
+  const confVal = Number(confidence);
 
   // Ngưỡng phát hiện thông minh:
   // - Các biển đặc thù và camera phạt nguội: conf >= 0.25
   // - Các nhãn thông thường: conf >= 0.40
   const isSpecialSign = typeLower.includes('camera') || typeLower.includes('stopping') || typeLower.includes('parking') || typeLower.includes('130') || typeLower.includes('131') || typeLower.includes('no_entry');
   const minConf = isSpecialSign ? 0.25 : 0.40;
-  if (confVal > 0 && confVal < minConf) {
+  if (!Number.isFinite(confVal) || confVal < minConf || confVal > 1) {
     return null;
   }
   
   // Đèn giao thông thông thường (chỉ là đèn tín hiệu, không phải camera): bỏ qua
-  if ((typeLower.includes('traffic light') || typeLower.includes('signals') || typeLower.includes('đèn')) && !typeLower.includes('camera')) {
+  if (typeLower.includes('light') || typeLower.includes('signal') || typeLower.includes('đèn')) {
     return null;
   }
 
@@ -70,13 +71,16 @@ function mapSignToOsmTags(signType, confidence) {
 
   // 4. Biển giới hạn tốc độ (P.127)
   if (typeLower.includes('speed') || typeLower.includes('127') || typeLower.includes('tốc độ')) {
-    const match = typeLower.match(/\d+/);
-    const speed = match ? match[0] : '60';
+    const match = /(?:maxspeed|speed(?:_limit)?|tốc độ)[\s:_=-]*(\d{1,3})\b/.exec(typeLower)
+      ?? /(?:p\.?)?127\s*[\[(]\s*(\d{1,3})\s*[\])]/.exec(typeLower);
+    const speed = match ? Number(match[1]) : NaN;
+    // Colour/shape alone cannot establish a posted speed. P.127 is a sign code, not 127 km/h.
+    if (!Number.isFinite(speed) || speed <= 0 || speed > 200) return null;
     return {
       kind: 'traffic_sign',
       tags: {
         traffic_sign: 'maxspeed',
-        maxspeed: speed,
+        maxspeed: String(speed),
         source: 'streetview_yolo',
         confidence: String(confidence || 1.0)
       }
@@ -152,9 +156,11 @@ export async function importSignsToApp(geojsonPath) {
   let trafficLightsIgnored = 0;
 
   for (const f of features) {
+    if (f?.geometry?.type !== 'Point' || !Array.isArray(f.geometry.coordinates)) continue;
     const [lng, lat] = f.geometry.coordinates;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) continue;
     const props = f.properties || {};
-    const conf = parseFloat(props.confidence || '1.0');
+    const conf = Number(props.confidence ?? 1);
     const mapped = mapSignToOsmTags(props.type || props.signType, conf);
 
     // Bỏ qua đèn tín hiệu từ YOLO, giữ nguyên đèn cũ gốc
@@ -186,7 +192,7 @@ export async function importSignsToApp(geojsonPath) {
     for (const { feature: f, mapped } of items) {
       const [lng, lat] = f.geometry.coordinates;
       const props = f.properties || {};
-      const conf = parseFloat(props.confidence || '1.0');
+      const conf = Number(props.confidence ?? 1);
       const { kind, tags } = mapped;
 
       // Tìm biển báo cũ trong bán kính 25m

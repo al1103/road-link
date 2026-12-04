@@ -8,6 +8,22 @@ export type RoadPackManifest={schema:1;country:'VN';version:string;sourceUrl:str
 let manifestPromise:Promise<RoadPackManifest>|null=null;
 const tileCache=new Map<string,unknown[]>();
 const inFlight=new Map<string,Promise<unknown[]>>();
+
+async function readPack<T>(url: string, read: (response: Response) => Promise<T>, unavailable: string, cache: RequestCache = 'default'): Promise<T> {
+  // AbortSignal.timeout is missing on older supported WebKit versions.
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 20000);
+  try {
+    const response = await fetch(url, { cache, signal: controller.signal });
+    if (!response.ok) throw new Error(unavailable);
+    return await read(response);
+  } catch (error) {
+    if (timedOut) throw new Error('Đọc dữ liệu đường phản hồi chậm. Vui lòng thử lại.');
+    throw error;
+  } finally { clearTimeout(timer); }
+}
+
 export function tilesForRoute(route:Route,along:number):string[] {
   const window=buildRoadQuery(route,along),lengths=cumulative(route.coordinates);
   const points=[pointAt(route.coordinates,lengths,window.start),...route.coordinates.filter((_,i)=>lengths[i]>=window.start&&lengths[i]<=window.end),pointAt(route.coordinates,lengths,window.end)];
@@ -20,27 +36,29 @@ export function tilesForRoute(route:Route,along:number):string[] {
 }
 export async function loadRoadManifest():Promise<RoadPackManifest>{
   if(!manifestPromise)manifestPromise=(async()=>{
-    const r=await fetch(PACK_BASE+'manifest.json?revision=warnings-v2',{cache:'no-cache'});if(!r.ok)throw new Error('Chưa có gói dữ liệu đường Việt Nam trên thiết bị.');
-    const raw=await r.text();if(raw.length>2_000_000)throw new Error('Manifest dữ liệu quá lớn.');
-    const m=JSON.parse(raw);if(m.schema!==1||m.country!=='VN'||typeof m.tiles!=='object'||!m.tiles||typeof m.version!=='string')throw new Error('Gói dữ liệu Việt Nam không hợp lệ.');
+    const raw=await readPack(PACK_BASE+'manifest.json?revision=warnings-v2', r=>r.text(), 'Chưa có gói dữ liệu đường Việt Nam trên thiết bị.', 'no-cache');
+    if(raw.length>2_000_000)throw new Error('Manifest dữ liệu quá lớn.');
+    const m=JSON.parse(raw);if(!m||m.schema!==1||m.country!=='VN'||typeof m.tiles!=='object'||!m.tiles||Array.isArray(m.tiles)||typeof m.version!=='string')throw new Error('Gói dữ liệu Việt Nam không hợp lệ.');
     return m as RoadPackManifest;
   })().catch(e=>{manifestPromise=null;throw e;});
   return manifestPromise;
 }
 export async function loadTile(key:string,tile:Tile):Promise<unknown[]>{
-  const cached=tileCache.get(key);if(cached)return cached;
-  const existing=inFlight.get(key);if(existing)return existing;
+  if(!/^\d{1,4}_\d{1,4}$/.test(key)||!tile||tile.path!==`tiles/${key}.json`||!Number.isSafeInteger(tile.bytes)||tile.bytes<=0||tile.bytes>12_000_000||!Number.isSafeInteger(tile.elements)||tile.elements<0||typeof tile.sha256!=='string'||!/^[a-f0-9]{64}$/.test(tile.sha256))throw new Error('Chỉ mục dữ liệu không hợp lệ.');
+  // A pack update may replace a tile at the same coordinate while the app remains open.
+  const cacheKey=`${key}/${tile.sha256}/${tile.bytes}/${tile.elements}`;
+  const cached=tileCache.get(cacheKey);if(cached)return cached;
+  const existing=inFlight.get(cacheKey);if(existing)return existing;
   const task=(async()=>{
-    if(!/^\d{1,4}_\d{1,4}$/.test(key)||tile.path!==`tiles/${key}.json`||tile.bytes>12_000_000||!/^[a-f0-9]{64}$/.test(tile.sha256))throw new Error('Chỉ mục dữ liệu không hợp lệ.');
-    const r=await fetch(PACK_BASE+tile.path+'?sha256='+tile.sha256);if(!r.ok)throw new Error('Thiếu phần dữ liệu đường đã đóng gói.');
-    const bytes=await r.arrayBuffer();if(bytes.byteLength!==tile.bytes)throw new Error('Phần dữ liệu đường chưa tải đủ.');
+    const bytes=await readPack(PACK_BASE+tile.path+'?sha256='+tile.sha256, r=>r.arrayBuffer(), 'Thiếu phần dữ liệu đường đã đóng gói.');
+    if(bytes.byteLength!==tile.bytes)throw new Error('Phần dữ liệu đường chưa tải đủ.');
     const digest=await crypto.subtle.digest('SHA-256',bytes);
     const hex=Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('');
     if(hex!==tile.sha256)throw new Error('Kiểm tra toàn vẹn dữ liệu đường thất bại.');
-    const data=JSON.parse(new TextDecoder().decode(bytes));if(!Array.isArray(data.elements)||data.elements.length!==tile.elements)throw new Error('Dữ liệu đường sai cấu trúc.');
-    if(tileCache.size>=16)tileCache.delete(tileCache.keys().next().value!);tileCache.set(key,data.elements);return data.elements;
+    const data=JSON.parse(new TextDecoder().decode(bytes));if(!data||!Array.isArray(data.elements)||data.elements.length!==tile.elements)throw new Error('Dữ liệu đường sai cấu trúc.');
+    if(tileCache.size>=16)tileCache.delete(tileCache.keys().next().value!);tileCache.set(cacheKey,data.elements);return data.elements;
   })();
-  inFlight.set(key,task);try{return await task;}finally{inFlight.delete(key);}
+  inFlight.set(cacheKey,task);try{return await task;}finally{inFlight.delete(cacheKey);}
 }
 export async function fetchOfflineRoadData(route:Route,along:number,signal:AbortSignal):Promise<RoadData>{
   if(signal.aborted)throw new DOMException('Aborted','AbortError');
@@ -129,7 +147,7 @@ export async function rankRoutesByRestrictions(routes: Route[], userEdits: UserR
 
   for (const edit of userEdits) {
     if (edit.kind === 'suppress') {
-      suppressedIds.add(edit.featureId);
+      suppressedIds.add(edit.targetId);
       continue;
     }
     if (edit.kind !== 'addition') continue;
