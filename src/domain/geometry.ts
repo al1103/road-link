@@ -17,17 +17,21 @@ export function bearing(a: Coordinate, b: Coordinate): number {
 }
 export function projectOnRoute(point: Coordinate, route: Coordinate[], lengths = cumulative(route), minAlong = 0, maxAlong = Infinity) {
   if (route.length < 2) throw new Error('Tuyến đường cần ít nhất hai điểm.');
+  const total = lengths[lengths.length - 1] ?? 0;
+  const clampedMin = Math.max(0, Math.min(total, minAlong));
+  const clampedMax = Math.max(clampedMin, Math.min(total, maxAlong));
   let best = { distance: Infinity, along: 0, point: route[0], segment: 0 };
   const cos = Math.cos(rad(point.lat));
   for (let i = 0; i < route.length - 1; i++) {
-    if (lengths[i + 1] < minAlong || lengths[i] > maxAlong) continue;
+    if (lengths[i + 1] < clampedMin || lengths[i] > clampedMax) continue;
     const a = route[i], b = route[i + 1];
     const ax = rad(a.lng - point.lng) * R * cos, ay = rad(a.lat - point.lat) * R;
     const bx = rad(b.lng - point.lng) * R * cos, by = rad(b.lat - point.lat) * R;
     const dx = bx - ax, dy = by - ay;
     const segmentLength = lengths[i + 1] - lengths[i] || 1;
-    const low = Math.max(0, (minAlong - lengths[i]) / segmentLength);
-    const high = Math.min(1, (maxAlong - lengths[i]) / segmentLength);
+    const low = Math.max(0, (clampedMin - lengths[i]) / segmentLength);
+    const high = Math.min(1, (clampedMax - lengths[i]) / segmentLength);
+    if (low > high) continue;
     const t = Math.max(low, Math.min(high, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
     const d = Math.hypot(ax + t * dx, ay + t * dy);
     if (d < best.distance) best = {
@@ -49,6 +53,10 @@ export function formatDistance(meters: number): string {
   return meters >= 1000 ? `${(meters / 1000).toFixed(1).replace('.', ',')} km` : `${Math.max(0, Math.round(meters / 10) * 10)} m`;
 }
 export function formatDuration(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return '1 phút';
   const minutes = Math.max(1, Math.ceil(seconds / 60));
-  return minutes < 60 ? `${minutes} phút` : `${Math.floor(minutes / 60)} giờ ${minutes % 60} phút`;
+  if (minutes < 60) return `${minutes} phút`;
+  const hours = Math.floor(minutes / 60);
+  const rem = minutes % 60;
+  return rem === 0 ? `${hours} giờ` : `${hours} giờ ${rem} phút`;
 }

@@ -92,7 +92,7 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     if (feature.code && !feature.userAdded) { const code = document.createElement('small'); code.textContent = `Mã ghi nhận: ${feature.code}`; content.appendChild(code); }
     if (feature.userAdded) {
       const removeBtn = document.createElement('button'); removeBtn.type = 'button'; removeBtn.className = 'road-popup-report'; removeBtn.textContent = 'Xóa biển bạn đã thêm';
-      removeBtn.addEventListener('click', event => { event.stopPropagation(); callbacks.current.onReportFeature(feature); });
+      removeBtn.addEventListener('click', event => { event.stopPropagation(); callbacks.current.onRemoveUserSign(feature.id.replace(/^user\//, '')); });
       content.appendChild(removeBtn);
     } else {
       const anchor = document.createElement('a'); anchor.href = `https://www.openstreetmap.org/node/${feature.osmId}`; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer'; anchor.textContent = 'Xem đối tượng nguồn OSM'; content.appendChild(anchor);
@@ -143,6 +143,11 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     try { instance = new LibreMap({ container: element.current, style: STYLE, center: [MAP_CENTER.lng, MAP_CENTER.lat], zoom: MAP_ZOOM, attributionControl: false, renderWorldCopies: false, maxPitch: 65, maxZoom: 19, maxTileCacheSize: 128, pixelRatio: Math.min(devicePixelRatio || 1, 2), canvasContextAttributes: { antialias: true } }); }
     catch { callbacks.current.onTileError(); element.current.dataset.mapError = 'webgl'; return; }
     map.current = instance;
+    const flushView = () => {
+      lastObserve.current = performance.now();
+      publishView(instance);
+      rotateArrow();
+    };
     const observeView = () => {
       // A follow pass emits rotate events every frame; publishing each one would re-render the app at display rate.
       const at = performance.now();
@@ -171,6 +176,7 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     instance.on('rotatestart', event => { if (event.originalEvent) callbacks.current.onDrag(); });
     instance.on('pitchstart', event => { if (event.originalEvent) callbacks.current.onDrag(); });
     instance.on('rotate', observeView); instance.on('pitch', observeView);
+    instance.on('rotateend', flushView); instance.on('pitchend', flushView); instance.on('moveend', flushView);
     instance.on('moveend', () => { if (!live.current.follow || !live.current.navigating) publishView(instance); });
     instance.on('idle', () => {
       if (element.current && instance.getLayer('roadlink-buildings-3d')) element.current.dataset.visibleBuildings = String(instance.queryRenderedFeatures({ layers: ['roadlink-buildings-3d'] }).length);
@@ -196,7 +202,11 @@ export default function MapView({ route, alternatives, destination, stops, onSel
     if (live.current.follow && live.current.navigating && rendered.current) wakeFollow();
     else instance.easeTo({ pitch: mode3D ? 55 : 0, duration: 500 });
   }, [mode3D, ready]);
-  useEffect(() => { if (map.current && northReset) map.current.easeTo({ bearing: 0, duration: 350 }); }, [northReset]);
+  useEffect(() => {
+    if (!map.current || !northReset) return;
+    if (live.current.navigating && live.current.follow) callbacks.current.onDrag();
+    map.current.easeTo({ bearing: 0, duration: 350 });
+  }, [northReset]);
   useEffect(() => {
     if (!map.current || !headingUp) return;
     const fix = positionRef.current;

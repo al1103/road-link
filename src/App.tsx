@@ -165,7 +165,10 @@ export default function App() {
     else void KeepAwake.allowSleep().catch(() => undefined);
     return () => { void KeepAwake.allowSleep().catch(() => undefined); };
   }, [navigating]);
-  useEffect(() => () => { routeAbort.current?.abort(); searchAbort.current?.abort(); silence(); }, []);
+  useEffect(() => () => { routeAbort.current?.abort(); searchAbort.current?.abort(); nearbyAbort.current?.abort(); silence(); }, []);
+  useEffect(() => {
+    roadAlertEngine.current=new RoadAlertEngine(warnDistance);
+  }, [warnDistance]);
   useEffect(() => {
     roadAlertEngine.current=new RoadAlertEngine(warnDistance);
     if (!route) { engine.current = null; setProgress(null); return; }
@@ -204,6 +207,7 @@ export default function App() {
   }, [progress, fix, route, navigating, mode, ble.status,narrowRoadData,road.enabled]);
   const plan = useCallback(async (place: Place, start = false, origin = originOverride??(canPreviewFrom(location.fix)?location.fix:null), profile: TransportProfile = transportMode, viaStops: Place[] = stops) => {
     routeAbort.current?.abort();
+    setRerouting(false);
     if(!origin){setSelected(place);setMode('preview');setRoute(null);setAlternatives([]);setLoading(false);setRouteError(null);setPendingGPS(start?'navigation':'preview');setSearchOpen(false);void location.start();return;}
     setPendingGPS(null);
     const controller = new AbortController(); routeAbort.current = controller;
@@ -231,17 +235,18 @@ export default function App() {
     if (!navigating || !progress?.offRoute || !route || !location.fix || !goodGPS || rerouting || Date.now() - lastReroute.current < 15000) return;
     const controller = new AbortController(); routeAbort.current?.abort(); routeAbort.current = controller;
     lastReroute.current = Date.now(); setRerouting(true); setNavigationError(null);
-    void fetchRoutes(location.fix, route.destination, controller.signal, [], transportMode).then(async rawRoutes => {
+    void fetchRoutes(location.fix, route.destination, controller.signal, stops.map(s => ({ lat: s.lat, lng: s.lng })), transportMode).then(async rawRoutes => {
       const routes = await rankRoutesByRestrictions(rawRoutes, userRoadEdits, controller.signal, transportMode);
       if (!controller.signal.aborted && routes[0]) { setAlternatives(routes); setRoute(routes[0]); setProgress(null); setNavigationError(null); }
     }).catch(err => { if (!controller.signal.aborted) setNavigationError(`${friendlyError(err)} Tuyến cũ vẫn được giữ.`); }).finally(() => { if (!controller.signal.aborted) setRerouting(false); });
-  }, [navigating, progress, route, location.fix, goodGPS,rerouting,transportMode,userRoadEdits]);
+    return () => { controller.abort(); setRerouting(false); };
+  }, [navigating, progress, route, location.fix, goodGPS,rerouting,transportMode,userRoadEdits,stops]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setShowBLE(false); setShowRoadData(false); setPickingSign(false); setSearchOpen(false); setDetails(false); } };
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
   }, []);
   useEffect(() => {
-    if (!searchOpen || query.trim().length < 2) return;
+    if (!searchOpen || query.trim().length < 2) { searchAbort.current?.abort(); return; }
     const timer = setTimeout(() => {
       if (categorySearch.current) { categorySearch.current = false; return; }
       void performSearch(query, { nearby: nearbySearch.current });
@@ -369,7 +374,7 @@ export default function App() {
     setStops(nextStops);
     if(selected)void plan(selected,false,originOverride??(canPreviewFrom(location.fix)?location.fix:null),transportMode,nextStops);
   }
-  function useMyOrigin(){setOriginOverride(null);setSearchTarget('destination');setSearchOpen(false);if(!location.fix)void location.start();if(selected)void plan(selected,false,location.fix??null);}
+  function useMyOrigin(){setOriginOverride(null);setSearchTarget('destination');setSearchOpen(false);if(!location.fix)void location.start();const validOrigin=canPreviewFrom(location.fix)?location.fix:null;if(selected)void plan(selected,false,validOrigin);}
   function swapEndpoints(){if(!selected)return;const from=originOverride??location.fix;if(!from){editEndpoint('origin');return;}const destination:Place={...from,id:`coord:${from.lat},${from.lng}`,name:originOverride?.name??'Vị trí của bạn',detail:originOverride?.detail??'Điểm đã chọn trên bản đồ'};const reversedStops=[...stops].reverse();setOriginOverride(selected);setStops(reversedStops);void plan(destination,false,selected,transportMode,reversedStops);}
   async function sharePlace(){if(!selected)return;const text=`${selected.name}\n${selected.detail}\n${selected.lat}, ${selected.lng}`;try{if(navigator.share)await navigator.share({title:selected.name,text});else{await navigator.clipboard.writeText(text);setShareStatus('Đã sao chép địa điểm.');}}catch(error){if(!(error instanceof DOMException&&error.name==='AbortError'))setShareStatus('Chưa chia sẻ được. Bạn có thể sao chép tọa độ trên thẻ địa điểm.');}}
   function toggleFavorite() { if (!selected) return; const next = favorites.includes(selected.id) ? favorites.filter(x => x !== selected.id) : [...favorites, selected.id]; setFavorites(next); save('roadlink.favorites', next); const places=next.includes(selected.id)?[...savedPlaces.filter(p=>p.id!==selected.id),selected]:savedPlaces.filter(p=>p.id!==selected.id);setSavedPlaces(places);save('roadlink.savedPlaces',places); }

@@ -35,7 +35,7 @@ function parseUrlParams(url) {
 }
 
 // Hàm chụp ảnh góc nhìn thực tế qua Google Maps Web
-async function captureStreetViewAtPoint(page, lat, lng, headings = [0, 90, 180, 270]) {
+async function captureStreetViewAtPoint(page, lat, lng, headings = [0, 90, 180, 270], pointIndex = 0) {
   const frames = [];
   
   for (const heading of headings) {
@@ -53,7 +53,7 @@ async function captureStreetViewAtPoint(page, lat, lng, headings = [0, 90, 180, 
       }
 
       const params = parseUrlParams(currentUrl) || { lat, lng, heading, fov: 75 };
-      const fileName = `sv_${params.lat.toFixed(6)}_${params.lng.toFixed(6)}_h${heading}.jpg`;
+      const fileName = `sv_${pointIndex}_${params.lat.toFixed(6)}_${params.lng.toFixed(6)}_h${heading}.jpg`;
       const filePath = path.join(OUTPUT_DIR, fileName);
 
       await page.screenshot({ path: filePath, quality: 85 });
@@ -148,10 +148,15 @@ export async function runAllVietnamScan({
       const elements = tileContent.elements || [];
 
       // Lọc toạ độ: lấy từ các đường (way.geometry) và điểm (node)
-      // TUYỆT ĐỐI BỎ QUA traffic_signals (đèn đỏ / đèn giao thông)
+      // TUYỆT ĐỐI BỎ QUA traffic_signals (đèn đỏ / đèn giao thông) và camera/surveillance
       const pointsToScan = [];
       for (const el of elements) {
-        if (el.tags?.highway === 'traffic_signals') {
+        if (
+          el.tags?.highway === 'traffic_signals' ||
+          el.tags?.crossing === 'traffic_signals' ||
+          el.tags?.highway === 'speed_camera' ||
+          el.tags?.man_made === 'surveillance'
+        ) {
           continue;
         }
         if (el.type === 'node' && el.lat && el.lon) {
@@ -175,7 +180,7 @@ export async function runAllVietnamScan({
       for (let i = 0; i < pointsToScan.length; i++) {
         const pt = pointsToScan[i];
         try {
-          const frames = await captureStreetViewAtPoint(page, pt.lat, pt.lng, [0, 90]);
+          const frames = await captureStreetViewAtPoint(page, pt.lat, pt.lng, [0, 90], i);
           if (frames.length > 0) {
             capturedFrames.push(...frames);
             progress.scannedPanoCount += frames.length;

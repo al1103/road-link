@@ -46,7 +46,7 @@ export class Navigator {
     const segFrom = this.route.coordinates[hit.segment];
     const segTo = this.route.coordinates[Math.min(this.route.coordinates.length - 1, hit.segment + 1)];
     const segBearing = segFrom && segTo && (segFrom.lat !== segTo.lat || segFrom.lng !== segTo.lng) ? bearing(segFrom, segTo) : null;
-    const wrongDirection = segBearing !== null && fix.headingAvailable && fix.speed > 2.5 && Math.abs(shortestAngleDelta(fix.heading, segBearing)) > 125;
+    const wrongDirection = segBearing !== null && fix.headingAvailable && fix.speed > 3.5 && Math.abs(shortestAngleDelta(fix.heading, segBearing)) > 125;
     const movingBackward = hit.along < this.lastAlong - 20 && fix.speed > 1.5;
     this.offCount = hit.distance > tolerance || wrongDirection || movingBackward ? this.offCount + 1 : 0;
     const offRoute = this.offCount >= 3;

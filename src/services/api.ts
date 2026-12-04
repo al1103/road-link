@@ -72,6 +72,9 @@ export async function searchPlaces(query: string, signal?: AbortSignal, near?: S
     if (!Array.isArray(data)) throw new Error('Kết quả tìm kiếm không hợp lệ. Hãy thử lại.');
     let places: Place[] = data.flatMap((item: unknown) => {
       if (!record(item) || typeof item.display_name !== 'string') return [];
+      const hasValidLat = typeof item.lat === 'number' || (typeof item.lat === 'string' && item.lat.trim() !== '');
+      const hasValidLon = typeof item.lon === 'number' || (typeof item.lon === 'string' && item.lon.trim() !== '');
+      if (!hasValidLat || !hasValidLon) return [];
       const lat = Number(item.lat), lng = Number(item.lon);
       if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return [];
       const parts = item.display_name.split(',');

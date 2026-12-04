@@ -1,4 +1,4 @@
-import {readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const base='public/data/vn-osm-20261120/';
 const m=JSON.parse(await readFile(base+'manifest.json','utf8'));
@@ -20,4 +20,4 @@ if(ways.size!==m.wayCount||nodes.size!==m.nodeCount)throw new Error('Manifest to
 const all=[...ways.values()];
 const report={verifiedAt:new Date().toISOString(),source:m.sourceUrl,sourceSha256:m.sourceSha256,license:m.license,version:m.version,allShardHashesVerified:true,tiles:Object.keys(m.tiles).length,shardBytes:bytes,uniqueSpeedWays:ways.size,uniquePointObjects:nodes.size,nodeKinds:m.nodeKinds,
   tagCoverage:{baseMaxspeed:all.filter(e=>'maxspeed'in e.tags).length,directional:all.filter(e=>Object.keys(e.tags).some(k=>/forward|backward/.test(k))).length,conditional:all.filter(e=>Object.keys(e.tags).some(k=>k.includes('conditional'))).length,lanes:all.filter(e=>Object.keys(e.tags).some(k=>k.includes('lanes'))).length},notVerified:'Field accuracy, complete nationwide camera coverage, current physical signs and active enforcement have not been verified.'};
-await writeFile('docs/OFFLINE_PACK_REPORT.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+await mkdir('docs',{recursive:true});await writeFile('docs/OFFLINE_PACK_REPORT.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

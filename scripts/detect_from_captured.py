@@ -315,7 +315,8 @@ def process_manifest(manifest_path, model_path="yolov8n.pt", output_dir="exports
         # 3. Camera Phạt Nguội: Không lấy từ ảnh Street View (do ảnh cũ chưa cập nhật).
         # Toàn bộ dữ liệu Camera phạt nguội chỉ lấy từ nguồn API chính thức của CSGT / Bộ Công An.
 
-    os.makedirs(output_dir, exist_ok=True)
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
     geojson_path = os.path.join(output_dir, "detected_traffic_signs.geojson")
     existing_features = []
     if os.path.exists(geojson_path):
